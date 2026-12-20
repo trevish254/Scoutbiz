@@ -26,6 +26,7 @@ export default function TrackLane({
   const duplicateTrack = useSceneStore((s) => s.duplicateTrack);
   const removeTrack = useSceneStore((s) => s.removeTrack);
   const trackCount = useSceneStore((s) => s.tracks.length);
+  const assets = useSceneStore((s) => s.assets);
 
   const barsRef = useRef<HTMLDivElement>(null);
   // Drag state lives in a ref: a pointer drag must not re-render per move, and
@@ -43,6 +44,10 @@ export default function TrackLane({
   );
 
   const fadePct = length > 0 ? Math.min(45, (Math.min(track.fade, length / 2) / length) * 100) : 0;
+  const laneAssets = useMemo(() => {
+    const ids = track.assetIds.length ? new Set(track.assetIds) : null;
+    return assets.filter((asset) => !ids || ids.has(asset.id));
+  }, [assets, track.assetIds]);
 
   // ---- window drag / trim ----
   const framesPerPx = () => {
@@ -148,6 +153,15 @@ export default function TrackLane({
           onPointerCancel={onPointerUp}
           title={`${track.name} · ${templateName}`}
         >
+          <div className="tl-bar-thumbs" aria-hidden="true">
+            {laneAssets.map((asset) => (
+              <span
+                key={asset.id}
+                className="tl-bar-thumb"
+                style={{ backgroundImage: asset.url ? `url("${asset.url}")` : undefined }}
+              />
+            ))}
+          </div>
           {/* The alpha envelope the renderer applies at the window edges. Only
               drawn when a fade is set (default 0), so a plain bar stays plain. */}
           {fadePct > 0 && (
@@ -162,6 +176,7 @@ export default function TrackLane({
           <span className="tl-bar-label">
             <b>{track.name}</b>
             <em>{templateName}</em>
+            <small>{laneAssets.length} assets · {(length / 30).toFixed(1)}s clip · drag edges to trim</small>
           </span>
 
           <span className="tl-bar-edge in" onPointerDown={onPointerDown('in')} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} title="Trim in" />

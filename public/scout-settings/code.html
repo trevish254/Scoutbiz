@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT — Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF5719',
+        'brand-orange-soft': '#FF8B66',
+        'brand-orange-tint': '#FFEDE8',
+        'primary': '#141414',
+        'on-primary': '#FFFFFF',
+        'surface': '#F2F2F0',
+        'on-surface': '#141414',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#E6E6E4',
+        'surface-subtle': '#EAEAE8',
+        'dark-panel': '#141414',
+        'dark-card': '#1F1F1F',
+        'dark-elevated': '#262626',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#A3A3A3',
+        'text-muted': '#666666',
+        'text-subtle': '#6E6E6E',
+        'border-hairline': '#E8E8E6',
+        'status-positive-bg': '#D8F3DC',
+        'status-positive-text': '#2D6A4F',
+        'status-alert-bg': '#FFE5D9',
+        'status-alert-text': '#C92A2A',
+        'status-scheduled': '#3B82F6',
+        'status-completed': '#10B981',
+        'status-upcoming': '#9CA3AF',
+        'danger': '#CA3939',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'metric': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface dark:bg-dark-panel text-on-surface dark:text-on-dark font-body antialiased selection:bg-brand-orange selection:text-on-primary transition-colors duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-5 relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation & Live Agent Cadence Header (Shell Parity) -->
+    <header class="flex items-center justify-between gap-4 z-30">
+      <a href="../scout-bi-dashboard/ScoutBiDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Scout BI Home" class="h-11 w-11 shrink-0 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="3" fill="#FF5719"></circle>
+        </svg>
+      </a>
+
+      <!-- Center Obsidian Cadence Pill Bar -->
+      <div class="flex-1 max-w-[1060px] h-14 rounded-full bg-dark-panel dark:bg-dark-card text-on-dark px-2.5 flex items-center gap-3 shadow-lg border border-transparent dark:border-dark-elevated">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-dark pl-2.5 pr-1 whitespace-nowrap">Your Schedule</span>
+
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-dark-elevated px-3.5 py-2 text-on-dark transition-colors duration-state-change ease-state-change hover:bg-dark-card shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">28 Mar</span>
+        </button>
+
+        <div class="flex-1 h-10 rounded-full bg-brand-orange relative flex items-center px-1.5 gap-2">
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_1.png" alt="Luna Vale" class="h-6 w-6 rounded-full object-cover">
+          </div>
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_2.png" alt="Kairo West" class="h-6 w-6 rounded-full object-cover">
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 mr-4 whitespace-nowrap">1 pm</span>
+          <div class="relative flex items-center shrink-0">
+            <div class="absolute -top-6 left-4 flex flex-col items-center pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-dark-panel text-on-dark px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">2:20 pm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-dark-panel -mt-0.5"></span>
+            </div>
+            <div class="h-8 rounded-full bg-surface-card text-on-surface pl-1 pr-3.5 flex items-center gap-2 shadow-sm">
+              <img src="images/image_3.png" alt="Jax Mercer" class="h-6 w-6 rounded-full object-cover">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">Proposal Review</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 whitespace-nowrap">3:00 pm</span>
+        </div>
+
+        <button type="button" aria-label="Next outreach slot" class="h-10 w-10 shrink-0 rounded-full bg-dark-elevated text-on-dark flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-card">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Right Global Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative h-11 w-11 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-3 h-2 w-2 rounded-full bg-brand-orange ring-2 ring-surface-card dark:ring-dark-card"></span>
+        </button>
+
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Agent operator profile" class="h-11 w-11 overflow-hidden rounded-full bg-surface-card dark:bg-dark-card ring-2 ring-surface-card dark:ring-dark-card shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <img src="images/image_4.png" alt="Elena Vance" class="h-full w-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Title, "+ New" CTA & Workspace Status Row -->
+    <section class="flex flex-wrap items-center justify-between gap-6 pt-1 pb-1">
+      <div class="flex items-center gap-6">
+        <a href="../scout-bi-dashboard/ScoutBiDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to BI Dashboard" class="h-11 w-11 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <!-- SCOUT Wordmark with Concentric Orange Target O -->
+        <h1 class="flex items-center font-display text-display-lg text-on-surface dark:text-on-dark tracking-tight select-none">
+          <span data-design-text-token="display-lg">SC</span>
+          <svg class="w-10 h-10 mx-0.5 inline-block" viewBox="0 0 40 40" fill="none" aria-label="O">
+            <circle cx="20" cy="20" r="16.5" stroke="#FF5719" stroke-width="3.5" fill="#FFFFFF"></circle>
+            <circle cx="20" cy="20" r="10.5" stroke="#FF5719" stroke-width="3"></circle>
+            <circle cx="20" cy="20" r="4.5" fill="#FF5719"></circle>
+            <path d="M20 20L32 8" stroke="#141414" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="display-lg">UT</span>
+        </h1>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-primary dark:bg-brand-orange py-1.5 pl-1.5 pr-4 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-dark-elevated dark:bg-dark-panel text-on-dark" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">add</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+      </div>
+
+      <!-- Inline Workspace Telemetry -->
+      <div class="flex items-center gap-8">
+        <div class="flex items-baseline gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface dark:text-on-dark">3</span>
+          <span data-design-text-token="body-md" class="text-body-md text-text-muted dark:text-on-dark-muted">Active APIs</span>
+          <span data-design-text-token="label-xs" class="self-start -mt-1 rounded-full bg-status-positive-bg px-2 py-0.5 font-label text-label-xs text-status-positive-text">Healthy</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface dark:text-on-dark">1</span>
+          <span data-design-text-token="body-md" class="text-body-md text-text-muted dark:text-on-dark-muted">Token Alert</span>
+          <span data-design-text-token="label-xs" class="self-start -mt-1 rounded-full bg-status-alert-bg px-2 py-0.5 font-label text-label-xs text-status-alert-text">3d left</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Area: Left Floating Pill Dock + Settings Content -->
+    <div class="relative flex gap-6 flex-1 min-h-0">
+
+      <!-- Compact Left Vertical Floating Pill Dock -->
+      <nav aria-label="Workspace navigation" class="flex flex-col items-center pt-10 shrink-0">
+        <div class="rounded-full bg-surface-card dark:bg-dark-card border border-border-hairline dark:border-dark-elevated p-1 shadow-md flex flex-col items-center gap-1">
+          <a href="../scout-bi-dashboard/ScoutBiDashboard.html" title="BI Dashboard" aria-label="BI Dashboard" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="../scout-home/ScoutHome.html" title="Scout Home" aria-label="Scout Home" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          </a>
+          <a href="../scout-ai-chat/ScoutAiChat.html" title="AI Chat &amp; Results" aria-label="AI Chat &amp; Results" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="../scout-conversions/ScoutConversions.html" title="Conversations" aria-label="Conversations" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+          </a>
+          <a href="../scout-schedule/ScoutSchedule.html" title="Outreach &amp; Post Schedule" aria-label="Outreach &amp; Post Schedule" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_calendar</span>
+          </a>
+          <a href="../scout-campaign-calendar/ScoutCampaignCalendar.html" title="Content &amp; Campaign Calendar" aria-label="Content &amp; Campaign Calendar" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          </a>
+          <a href="../scout-creator-search/ScoutCreatorSearch.html" title="Creator Search" aria-label="Creator Search" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+          </a>
+          <a href="../scout-global-reports/ScoutGlobalReports.html" title="Global Scouting &amp; Reports" aria-label="Global Scouting &amp; Reports" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          </a>
+          <a href="../scout-analytics/ScoutAnalytics.html" title="Marketing Performance Analytics" aria-label="Marketing Performance Analytics" class="h-8 w-8 rounded-full text-on-surface dark:text-on-dark flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted dark:hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          </a>
+          <span class="w-5 h-px bg-border-hairline dark:bg-dark-elevated my-0.5" aria-hidden="true"></span>
+          <a href="ScoutSettings.html" title="Agent Settings" aria-label="Agent Settings" aria-current="page" class="h-8 w-8 rounded-full bg-primary dark:bg-brand-orange text-on-primary flex items-center justify-center shadow-sm transition-colors duration-state-change hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Settings Main Workspace -->
+      <main class="flex-1 min-w-0 flex flex-col gap-5 pb-6">
+
+        <!-- Settings Header & Section Filter Chips -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface dark:text-on-dark">Workspace Settings</h2>
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Operator preferences, alerts, and API connections</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" id="settings-tabs">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-tab="all" type="button" class="settings-tab rounded-full bg-surface-card dark:bg-dark-card px-4 py-1.5 text-on-surface dark:text-on-dark shadow-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All Sections</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-tab="profile" type="button" class="settings-tab rounded-full bg-surface-muted dark:bg-dark-elevated px-4 py-1.5 text-on-surface dark:text-on-dark transition-colors duration-state-change hover:bg-surface-card dark:hover:bg-dark-card">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-tab="notifications" type="button" class="settings-tab rounded-full bg-surface-muted dark:bg-dark-elevated px-4 py-1.5 text-on-surface dark:text-on-dark transition-colors duration-state-change hover:bg-surface-card dark:hover:bg-dark-card">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Notifications</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-tab="integrations" type="button" class="settings-tab rounded-full bg-surface-muted dark:bg-dark-elevated px-4 py-1.5 text-on-surface dark:text-on-dark transition-colors duration-state-change hover:bg-surface-card dark:hover:bg-dark-card">
+              <span data-design-text-token="label-md" class="font-label text-label-md">API Integrations</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 12-Column Settings Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- Left 8 Columns: Profile, Notifications, API Integrations, Danger Zone -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- Section 1: Profile Management -->
+            <section data-section="profile" aria-labelledby="profile-heading" class="settings-section rounded-xl bg-surface-card dark:bg-dark-card p-6 shadow-sm flex flex-col gap-5">
+              <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border-hairline dark:border-dark-elevated">
+                <div class="flex items-center gap-4">
+                  <div class="relative">
+                    <img src="images/image_4.png" alt="Elena Vance" class="h-16 w-16 rounded-full object-cover ring-2 ring-surface dark:ring-dark-elevated">
+                    <span class="absolute bottom-0 right-0 h-4 w-4 rounded-full bg-status-completed ring-2 ring-surface-card dark:ring-dark-card" aria-hidden="true"></span>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2.5">
+                      <h3 id="profile-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-on-dark">Elena Vance</h3>
+                      <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-0.5 font-label text-label-xs text-status-positive-text">Active Operator</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted mt-0.5">Lead Conversion Agent · Enterprise Partnerships</p>
+                  </div>
+                </div>
+
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-2 rounded-full bg-surface dark:bg-dark-elevated px-4 py-2 text-on-surface dark:text-on-dark transition-colors duration-state-change hover:bg-surface-muted">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Update Photo</span>
+                </button>
+              </div>
+
+              <form id="profile-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface dark:text-on-dark">Full Name</span>
+                  <input type="text" value="Elena Vance" class="rounded-lg border border-border-hairline dark:border-dark-elevated bg-surface dark:bg-dark-elevated px-3.5 py-2.5 text-body-md text-on-surface dark:text-on-dark focus:border-brand-orange focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface dark:text-on-dark">Work Email</span>
+                  <input type="email" value="elena.vance@scoutstudio.io" class="rounded-lg border border-border-hairline dark:border-dark-elevated bg-surface dark:bg-dark-elevated px-3.5 py-2.5 text-body-md text-on-surface dark:text-on-dark focus:border-brand-orange focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface dark:text-on-dark">Role &amp; Desk</span>
+                  <input type="text" value="Lead Conversion Agent — Enterprise" class="rounded-lg border border-border-hairline dark:border-dark-elevated bg-surface dark:bg-dark-elevated px-3.5 py-2.5 text-body-md text-on-surface dark:text-on-dark focus:border-brand-orange focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface dark:text-on-dark">Timezone</span>
+                  <select class="rounded-lg border border-border-hairline dark:border-dark-elevated bg-surface dark:bg-dark-elevated px-3.5 py-2.5 text-body-md text-on-surface dark:text-on-dark focus:border-brand-orange focus:ring-0">
+                    <option selected>America/Los_Angeles (PST, UTC-8)</option>
+                    <option>America/New_York (EST, UTC-5)</option>
+                    <option>Europe/London (GMT, UTC+0)</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-1.5 md:col-span-2">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface dark:text-on-dark">Outreach Signature</span>
+                  <input type="text" value="Best, Elena Vance · SCOUT Creator Partnerships" class="rounded-lg border border-border-hairline dark:border-dark-elevated bg-surface dark:bg-dark-elevated px-3.5 py-2.5 text-body-md text-on-surface dark:text-on-dark focus:border-brand-orange focus:ring-0">
+                </label>
+
+                <div class="md:col-span-2 flex items-center justify-between pt-2">
+                  <span id="profile-save-status" data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Last updated 28 Mar 2025 · 11:40 am</span>
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary dark:bg-brand-orange px-5 py-2.5 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Save Profile</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <!-- Section 2: Notification Preferences -->
+            <section data-section="notifications" aria-labelledby="notifications-heading" class="settings-section rounded-xl bg-surface-card dark:bg-dark-card p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex items-center justify-between pb-2 border-b border-border-hairline dark:border-dark-elevated">
+                <div>
+                  <h3 id="notifications-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-on-dark">Notification Preferences</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Choose which pipeline signals trigger desktop, Slack, or email alerts.</p>
+                </div>
+                <span data-design-text-token="label-sm" class="rounded-full bg-surface dark:bg-dark-elevated px-3 py-1 font-label text-label-sm text-on-surface dark:text-on-dark">4 Active</span>
+              </div>
+
+              <div class="flex flex-col divide-y divide-border-hairline dark:divide-dark-elevated">
+                <!-- Toggle Row 1 -->
+                <div class="flex items-center justify-between gap-4 py-3.5">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-on-dark">High-Fit Creator Matches</span>
+                      <span data-design-text-token="label-xs" class="rounded-full bg-surface dark:bg-dark-elevated px-2 py-0.5 font-label text-label-xs text-on-surface dark:text-on-dark">In-App · Email</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Instant alert when AI Scouting scores a creator at 90% match or higher.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle High-Fit Creator Matches" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-brand-orange p-1 transition-colors duration-state-change">
+                    <span class="toggle-knob h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+                  </button>
+                </div>
+
+                <!-- Toggle Row 2 -->
+                <div class="flex items-center justify-between gap-4 py-3.5">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-on-dark">Proposal &amp; Contract Milestones</span>
+                      <span data-design-text-token="label-xs" class="rounded-full bg-surface dark:bg-dark-elevated px-2 py-0.5 font-label text-label-xs text-text-muted dark:text-on-dark-muted">Push · Slack</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Notify immediately when a prospect views, comments, or signs an agreement.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle Proposal and Contract Milestones" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-brand-orange p-1 transition-colors duration-state-change">
+                    <span class="toggle-knob h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+                  </button>
+                </div>
+
+                <!-- Toggle Row 3 -->
+                <div class="flex items-center justify-between gap-4 py-3.5">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-on-dark">Daily Cadence Digest</span>
+                      <span data-design-text-token="label-xs" class="rounded-full bg-surface dark:bg-dark-elevated px-2 py-0.5 font-label text-label-xs text-text-muted dark:text-on-dark-muted">08:30 AM</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Morning summary of scheduled touchpoints and pending follow-ups.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Toggle Daily Cadence Digest" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-brand-orange p-1 transition-colors duration-state-change">
+                    <span class="toggle-knob h-5 w-5 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+                  </button>
+                </div>
+
+                <!-- Toggle Row 4 -->
+                <div class="flex items-center justify-between gap-4 pt-3.5">
+                  <div class="flex flex-col gap-0.5">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface dark:text-on-dark">Quiet Hours Mode</span>
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted dark:text-on-dark-muted">19:00 – 08:00</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Mute non-urgent desktop notifications outside active studio hours.</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle Quiet Hours Mode" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-surface-muted dark:bg-dark-elevated p-1 transition-colors duration-state-change">
+                    <span class="toggle-knob h-5 w-5 translate-x-0 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 3: API Integrations -->
+            <section data-section="integrations" aria-labelledby="integrations-heading" class="settings-section rounded-xl bg-surface-card dark:bg-dark-card p-6 shadow-sm flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-border-hairline dark:border-dark-elevated">
+                <div>
+                  <h3 id="integrations-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface dark:text-on-dark">API Integrations</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Manage creator data feeds, CRM sync keys, and webhook endpoints.</p>
+                </div>
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 rounded-full bg-primary dark:bg-dark-elevated px-4 py-2 text-on-primary transition-colors duration-state-change hover:bg-dark-elevated">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Connect API</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Integration 1 -->
+                <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+                      </span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">YouTube Data API v3</h4>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Synced 4m ago · 14.2k channels</p>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-0.5 font-label text-label-xs text-status-positive-text">Connected</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted dark:text-on-dark-muted">yt_live_••••84f2</code>
+                    <button type="button" class="copy-key-btn rounded-full bg-surface-card dark:bg-dark-card px-3 py-1 font-label text-label-sm text-on-surface dark:text-on-dark hover:bg-surface-muted transition-colors">
+                      <span data-design-text-token="label-sm">Copy Key</span>
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Integration 2 -->
+                <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+                      </span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">HubSpot CRM Sync</h4>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Two-way pipeline active</p>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-0.5 font-label text-label-xs text-status-positive-text">Connected</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted dark:text-on-dark-muted">hs_pat_••••90c4</code>
+                    <button type="button" class="copy-key-btn rounded-full bg-surface-card dark:bg-dark-card px-3 py-1 font-label text-label-sm text-on-surface dark:text-on-dark hover:bg-surface-muted transition-colors">
+                      <span data-design-text-token="label-sm">Copy Key</span>
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Integration 3 -->
+                <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
+                      </span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">TikTok Creator Feed</h4>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Synced 12m ago · Audience metrics</p>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-0.5 font-label text-label-xs text-status-positive-text">Connected</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted dark:text-on-dark-muted">tt_prod_••••31a9</code>
+                    <button type="button" class="copy-key-btn rounded-full bg-surface-card dark:bg-dark-card px-3 py-1 font-label text-label-sm text-on-surface dark:text-on-dark hover:bg-surface-muted transition-colors">
+                      <span data-design-text-token="label-sm">Copy Key</span>
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Integration 4 (Alert State) -->
+                <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">webhook</span>
+                      </span>
+                      <div>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Slack #scout-deals</h4>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Token expires in 3 days</p>
+                      </div>
+                    </div>
+                    <span data-design-text-token="label-xs" class="rounded-full bg-status-alert-bg px-2.5 py-0.5 font-label text-label-xs text-status-alert-text">Expiring</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted dark:text-on-dark-muted">xoxb_••••44e1</code>
+                    <button type="button" class="rounded-full bg-primary dark:bg-dark-card px-3 py-1 font-label text-label-sm text-on-primary hover:bg-dark-elevated transition-colors">
+                      <span data-design-text-token="label-sm">Rotate Token</span>
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Isolated Danger / Workspace Export Footer -->
+            <section aria-labelledby="danger-heading" class="rounded-xl bg-surface-card dark:bg-dark-card p-5 border border-border-hairline dark:border-dark-elevated flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h3 id="danger-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Session &amp; Token Security</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Revoke all active API tokens or export your workspace audit log.</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" class="rounded-full bg-surface dark:bg-dark-elevated px-4 py-2 font-label text-label-md text-on-surface dark:text-on-dark hover:bg-surface-muted transition-colors">
+                  <span data-design-text-token="label-md">Export Audit Log</span>
+                </button>
+                <button type="button" class="rounded-full bg-status-alert-bg px-4 py-2 font-label text-label-md text-status-alert-text hover:opacity-90 transition-opacity">
+                  <span data-design-text-token="label-md">Revoke All Sessions</span>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4 Columns: Floating Obsidian Appearance Panel + Security Summary -->
+          <aside class="lg:col-span-4 flex flex-col gap-5">
+
+            <!-- Workspace Appearance (Light / Dark Mode) -->
+            <section aria-labelledby="appearance-heading" class="rounded-xl bg-dark-panel dark:bg-dark-card text-on-dark p-6 shadow-lg flex flex-col gap-5 border border-transparent dark:border-dark-elevated">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 id="appearance-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-dark">Workspace Appearance</h3>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-dark-muted mt-0.5">Live theme &amp; surface polarity</p>
+                </div>
+                <span id="active-theme-badge" data-design-text-token="label-xs" class="rounded-full bg-dark-elevated px-3 py-1 font-label text-label-xs text-brand-orange">Warm Stone</span>
+              </div>
+
+              <!-- Light / Dark / System Mode Cards -->
+              <div class="grid grid-cols-3 gap-2.5" role="radiogroup" aria-label="Theme mode">
+                <button type="button" data-theme-choice="light" aria-pressed="true" class="theme-option group rounded-lg bg-dark-elevated p-2.5 flex flex-col gap-2 text-left ring-2 ring-brand-orange transition-colors duration-state-change">
+                  <div class="h-12 w-full rounded-sm bg-surface p-1.5 flex flex-col justify-between">
+                    <div class="flex items-center gap-1">
+                      <span class="h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                      <span class="h-1.5 w-6 rounded-full bg-primary"></span>
+                    </div>
+                    <div class="h-4 w-full rounded-sm bg-surface-card"></div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark">Light</span>
+                </button>
+
+                <button type="button" data-theme-choice="dark" aria-pressed="false" class="theme-option group rounded-lg bg-dark-card p-2.5 flex flex-col gap-2 text-left ring-1 ring-dark-elevated hover:ring-on-dark-muted transition-colors duration-state-change">
+                  <div class="h-12 w-full rounded-sm bg-dark-panel p-1.5 flex flex-col justify-between border border-dark-elevated">
+                    <div class="flex items-center gap-1">
+                      <span class="h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                      <span class="h-1.5 w-6 rounded-full bg-on-dark"></span>
+                    </div>
+                    <div class="h-4 w-full rounded-sm bg-dark-elevated"></div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark-muted">Dark</span>
+                </button>
+
+                <button type="button" data-theme-choice="system" aria-pressed="false" class="theme-option group rounded-lg bg-dark-card p-2.5 flex flex-col gap-2 text-left ring-1 ring-dark-elevated hover:ring-on-dark-muted transition-colors duration-state-change">
+                  <div class="h-12 w-full rounded-sm overflow-hidden grid grid-cols-2 border border-dark-elevated">
+                    <div class="bg-surface p-1 flex flex-col justify-between">
+                      <span class="h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+                      <span class="h-3 w-full rounded-sm bg-surface-card"></span>
+                    </div>
+                    <div class="bg-dark-panel p-1 flex flex-col justify-between">
+                      <span class="h-1.5 w-3 rounded-full bg-on-dark"></span>
+                      <span class="h-3 w-full rounded-sm bg-dark-elevated"></span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark-muted">System</span>
+                </button>
+              </div>
+
+              <!-- Interface Density & Motion Controls -->
+              <div class="flex flex-col gap-3 pt-2 border-t border-dark-elevated">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-dark">Interface Density</span>
+                  <div class="inline-flex rounded-full bg-dark-elevated p-1">
+                    <button type="button" class="rounded-full bg-surface-card px-3 py-1 font-label text-label-xs text-on-surface">
+                      <span data-design-text-token="label-xs">Comfortable</span>
+                    </button>
+                    <button type="button" class="rounded-full px-3 py-1 font-label text-label-xs text-on-dark-muted hover:text-on-dark">
+                      <span data-design-text-token="label-xs">Compact</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-dark">Reduce Motion</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-on-dark-muted">Minimize panel transitions</span>
+                  </div>
+                  <button type="button" role="switch" aria-checked="false" aria-label="Toggle Reduce Motion" class="toggle-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-dark-elevated p-1 transition-colors duration-state-change">
+                    <span class="toggle-knob h-5 w-5 translate-x-0 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Active Operator Session Card -->
+            <section aria-labelledby="session-heading" class="rounded-xl bg-surface-card dark:bg-dark-card p-5 shadow-sm flex flex-col gap-3.5">
+              <div class="flex items-center justify-between">
+                <h3 id="session-heading" data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Active Operator Session</h3>
+                <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-0.5 font-label text-label-xs text-status-positive-text">2FA Verified</span>
+              </div>
+
+              <div class="flex flex-col gap-2.5 rounded-lg bg-surface dark:bg-dark-elevated p-3.5">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface dark:text-on-dark">macOS · Chrome Desktop</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">Current</span>
+                </div>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">San Francisco, CA · IP 192.168.42.18</p>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-subtle dark:text-on-dark-muted">Last sync: 28 Mar 2025 · 2:15 pm</span>
+              </div>
+            </section>
+
+          </aside>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Section filter tabs
+      var tabs = document.querySelectorAll('.settings-tab');
+      var sections = document.querySelectorAll('.settings-section');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface-card', 'dark:bg-dark-card', 'shadow-sm');
+            t.classList.add('bg-surface-muted', 'dark:bg-dark-elevated');
+          });
+          tab.classList.remove('bg-surface-muted', 'dark:bg-dark-elevated');
+          tab.classList.add('bg-surface-card', 'dark:bg-dark-card', 'shadow-sm');
+
+          sections.forEach(function (sec) {
+            if (target === 'all' || sec.getAttribute('data-section') === target) {
+              sec.hidden = false;
+            } else {
+              sec.hidden = true;
+            }
+          });
+        });
+      });
+
+      // Accessible toggle switches
+      document.querySelectorAll('.toggle-switch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var checked = btn.getAttribute('aria-checked') === 'true';
+          var next = !checked;
+          btn.setAttribute('aria-checked', String(next));
+          var knob = btn.querySelector('.toggle-knob');
+          if (next) {
+            btn.classList.remove('bg-surface-muted', 'dark:bg-dark-elevated');
+            btn.classList.add('bg-brand-orange');
+            knob.classList.remove('translate-x-0');
+            knob.classList.add('translate-x-5');
+          } else {
+            btn.classList.remove('bg-brand-orange');
+            btn.classList.add('bg-surface-muted', 'dark:bg-dark-elevated');
+            knob.classList.remove('translate-x-5');
+            knob.classList.add('translate-x-0');
+          }
+        });
+      });
+
+      // Live Light / Dark / System theme switcher
+      var themeButtons = document.querySelectorAll('.theme-option');
+      var themeBadge = document.getElementById('active-theme-badge');
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var choice = btn.getAttribute('data-theme-choice');
+          themeButtons.forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-dark-elevated', 'ring-2', 'ring-brand-orange');
+            b.classList.add('bg-dark-card', 'ring-1', 'ring-dark-elevated');
+            var lbl = b.querySelector('span');
+            if (lbl) {
+              lbl.classList.remove('text-on-dark');
+              lbl.classList.add('text-on-dark-muted');
+            }
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-dark-card', 'ring-1', 'ring-dark-elevated');
+          btn.classList.add('bg-dark-elevated', 'ring-2', 'ring-brand-orange');
+          var activeLbl = btn.querySelector('span');
+          if (activeLbl) {
+            activeLbl.classList.remove('text-on-dark-muted');
+            activeLbl.classList.add('text-on-dark');
+          }
+
+          var isDark = choice === 'dark' || (choice === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+          if (themeBadge) {
+            themeBadge.textContent = choice === 'dark' ? 'Obsidian Dark' : (choice === 'system' ? 'System Auto' : 'Warm Stone');
+          }
+        });
+      });
+
+      // Profile save feedback
+      var profileForm = document.getElementById('profile-form');
+      var saveStatus = document.getElementById('profile-save-status');
+      if (profileForm && saveStatus) {
+        profileForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          saveStatus.textContent = 'Profile changes saved just now';
+          saveStatus.classList.remove('text-text-muted', 'dark:text-on-dark-muted');
+          saveStatus.classList.add('text-status-positive-text');
+        });
+      }
+
+      // Copy API key feedback
+      document.querySelectorAll('.copy-key-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('span');
+          if (!label) return;
+          var orig = label.textContent;
+          label.textContent = 'Copied';
+          setTimeout(function () { label.textContent = orig; }, 1400);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

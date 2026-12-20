@@ -21,6 +21,7 @@ import ScenePanel from '@/components/ScenePanel';
 import ScreenContent from '@/components/ScreenContent';
 import TemplatesCard from '@/components/TemplatesCard';
 import Timeline from '@/components/Timeline';
+import UnifiedInspector from '@/components/UnifiedInspector';
 import { CollapsedStrip } from '@/components/TplCollapse';
 import WebCodeModal from '@/components/WebCodeModal';
 import WebScenePanel from '@/components/WebScenePanel';
@@ -69,7 +70,7 @@ export default function DesktopEditor() {
   if (isWeb) return null;
 
   return (
-    <div className={`app ${isWeb || isBoard ? 'app-web' : ''} ${isProjects ? 'app-projects' : ''} ${is3D ? 'app-3d' : ''} ${tplCollapsed ? 'app-tpl-collapsed' : ''} ${leftCollapsed ? 'left-collapsed' : ''} ${rightCollapsed ? 'right-collapsed' : ''}`}>
+    <div className={`app ${isWeb || isBoard ? 'app-web' : ''} ${isProjects ? 'app-projects' : ''} ${is3D ? 'app-3d' : ''} ${!is3D && !isMockup && !isBoard && !isWeb && !isProjects ? 'app-unified-2d' : ''} ${tplCollapsed ? 'app-tpl-collapsed' : ''} ${leftCollapsed ? 'left-collapsed' : ''} ${rightCollapsed ? 'right-collapsed' : ''}`}>
       <IconRail />
 
       {/* Projects is a tab of its own: it takes the middle of the screen (see
@@ -93,11 +94,7 @@ export default function DesktopEditor() {
               <Effect3DControls effectId={isMockup ? 'mockup' : undefined} />
             </>
           ) : (
-            <>
-              <ScenePanel />
-              <div className="hairline" />
-              <EffectsPanel />
-            </>
+            null
           )}
         </section>
       )}
@@ -132,7 +129,7 @@ export default function DesktopEditor() {
         ) : isMockup ? (
           <><CanvasPanel is3DMode /><div className="hairline" /><BackgroundFill hideTexture /></>
         ) : (
-          <MediaSidebar showCanvas />
+          <UnifiedInspector />
         )}
       </section>
 

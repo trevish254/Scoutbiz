@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT — Detailed Analytics · Creator Search (Tablet)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF5719',
+        'brand-orange-soft': '#FF8B66',
+        'brand-orange-tint': '#FFEDE8',
+        'primary': '#141414',
+        'on-primary': '#FFFFFF',
+        'surface': '#F2F2F0',
+        'on-surface': '#141414',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#E6E6E4',
+        'surface-subtle': '#EAEAE8',
+        'dark-panel': '#141414',
+        'dark-card': '#1F1F1F',
+        'dark-elevated': '#262626',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#A3A3A3',
+        'text-muted': '#666666',
+        'text-subtle': '#6E6E6E',
+        'border-hairline': '#E8E8E6',
+        'status-positive-bg': '#D8F3DC',
+        'status-positive-text': '#2D6A4F',
+        'status-alert-bg': '#FFE5D9',
+        'status-alert-text': '#C92A2A',
+        'status-scheduled': '#3B82F6',
+        'status-completed': '#10B981',
+        'status-upcoming': '#9CA3AF',
+        'danger': '#CA3939',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'metric': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<style id="scout-dock-consistency">
+nav[aria-label="Workspace navigation"] { box-sizing: border-box !important; }
+nav[aria-label="Workspace navigation"] > div { box-sizing: border-box !important; }
+html, body { scrollbar-width: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+body { min-height: 100vh !important; }
+body > div:first-of-type { min-height: 100vh !important; }
+@media (min-width: 900px) and (max-width: 1099px) {
+  body > div:first-of-type { zoom: .82; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1100px) and (max-width: 1599px) {
+  body > div:first-of-type { zoom: .90; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1600px) {
+  body > div:first-of-type { zoom: 1; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 769px) {
+  body > div:first-of-type > section:has(h1 svg) { min-height: 52px !important; height: 52px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 { font-size: 30px !important; line-height: 32px !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 svg { width: 26px !important; height: 26px !important; }
+  body > div:first-of-type > section:has(h1 svg) > div { transform: scale(.80); transform-origin: left center; }
+  body > div:first-of-type > section:has(h1 svg) > div:last-child { transform-origin: right center; }
+}
+@media (min-width: 769px) {
+  nav[aria-label="Workspace navigation"]:not(.fixed) { width: 46px !important; min-width: 46px !important; align-self: flex-start !important; padding-top: 40px !important; position: fixed !important; left: 24px !important; top: 190px !important; z-index: 30 !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) ~ main { margin-left: 70px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) > div { width: 46px !important; min-width: 46px !important; padding: 4px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) a,
+  nav[aria-label="Workspace navigation"]:not(.fixed) button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+@media (max-width: 768px) {
+  nav[aria-label="Workspace navigation"].fixed { left: 12px !important; right: 12px !important; bottom: 12px !important; height: 48px !important; }
+  nav[aria-label="Workspace navigation"].fixed > div { height: 48px !important; min-height: 48px !important; padding: 6px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"].fixed a,
+  nav[aria-label="Workspace navigation"].fixed button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+</style><style id="scout-page-transitions">
+body { --scout-transition: 180ms; }
+body > div:first-of-type { animation: scout-screen-in 360ms cubic-bezier(.2,0,0,1) both; }
+body::after { content:""; position:fixed; z-index:9999; inset:0 0 auto; height:3px; background:#ff5719; transform:scaleX(0); transform-origin:left; opacity:0; pointer-events:none; }
+body.scout-leaving::after { opacity:1; animation: scout-route-progress 180ms cubic-bezier(.2,0,0,1) forwards; }
+body.scout-leaving > div:first-of-type { animation: scout-screen-out 180ms cubic-bezier(.4,0,1,1) both; }
+body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translateX(-5px); opacity:.82; transition: transform 180ms ease, opacity 180ms ease; }
+@keyframes scout-screen-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes scout-screen-out { from { opacity:1; transform:none; } to { opacity:.72; transform:translateY(-4px); } }
+@keyframes scout-route-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { body > div:first-of-type, body.scout-leaving > div:first-of-type { animation:none; } body::after { display:none; } }
+</style></head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-brand-orange selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full max-w-full max-w-[768px] mx-auto px-4 py-4 flex flex-col gap-4 relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation & Live Schedule Header (Shared Shell) -->
+    <header class="flex items-center justify-between gap-4 z-30">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Scout BI Home" class="h-11 w-11 shrink-0 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="3" fill="#FF5719"></circle>
+        </svg>
+      </button>
+
+      <!-- Center Obsidian Cadence Pill Bar -->
+      <div class="flex-1 max-w-full max-w-full h-14 rounded-full bg-dark-panel text-on-dark px-2.5 flex items-center gap-3 shadow-lg">
+        
+
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-dark-elevated px-3.5 py-2 text-on-dark transition-colors duration-state-change ease-state-change hover:bg-dark-card shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">28 Mar</span>
+        </button>
+
+        <div class="flex-1 h-10 rounded-full bg-brand-orange relative flex items-center px-1.5 gap-2">
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_1.png" alt="Luna Vale" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_2.png" alt="Kairo West" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 mr-4 whitespace-nowrap">1 pm</span>
+
+          <div class="relative flex items-center shrink-0">
+            <div class="absolute -top-6 left-4 flex flex-col items-center pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-dark-panel text-on-dark px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">2:20 pm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-dark-panel -mt-0.5"></span>
+            </div>
+            <div class="h-8 rounded-full bg-surface-card text-on-surface pl-1 pr-3.5 flex items-center gap-2 shadow-sm">
+              <img src="images/image_3.png" alt="Jax Mercer" class="h-6 w-6 rounded-full object-cover">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">Proposal Review</span>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 whitespace-nowrap">3:00 pm</span>
+        </div>
+
+        <button type="button" aria-label="Next outreach slot" class="h-10 w-10 shrink-0 rounded-full bg-dark-elevated text-on-dark flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-card">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Right Global Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-3 h-2 w-2 rounded-full bg-brand-orange ring-2 ring-surface-card"></span>
+        </button>
+
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Agent operator profile" class="h-11 w-11 overflow-hidden rounded-full bg-surface-card ring-2 ring-surface-card shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <img src="images/image_4.png" alt="Lead Conversion Agent" class="h-full w-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Title, "+ New" CTA & Top Pipeline KPIs Row -->
+    <section class="flex flex-wrap items-center gap-8 pt-0.5">
+      <div class="flex items-center gap-6">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 class="flex items-center font-display text-display-lg text-on-surface tracking-tight select-none">
+          <span data-design-text-token="display-lg">SC</span>
+          <svg class="w-10 h-10 mx-0.5 inline-block" viewBox="0 0 40 40" fill="none" aria-label="O">
+            <circle cx="20" cy="20" r="16.5" stroke="#FF5719" stroke-width="3.5" fill="#FFFFFF"></circle>
+            <circle cx="20" cy="20" r="10.5" stroke="#FF5719" stroke-width="3"></circle>
+            <circle cx="20" cy="20" r="4.5" fill="#FF5719"></circle>
+            <path d="M20 20L32 8" stroke="#141414" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="display-lg">UT</span>
+        </h1>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-dark-elevated text-on-dark" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">add</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+      </div>
+
+      <!-- Inline Pipeline KPIs -->
+      <div class="flex items-center gap-8 ml-2">
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface">34</span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Leads</span>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">+4-6</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface">12</span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Engaged</span>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">+2</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface">3</span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Pending</span>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">+1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Area: Upgraded Left Pill Dock + Creator Search Content -->
+    <div class="relative flex gap-5 flex-1 min-h-0">
+
+      <!-- Compact Left Vertical Floating Pill Dock -->
+      <nav aria-label="Workspace navigation" class="flex flex-col items-center pt-10 shrink-0">
+        <div class="rounded-full bg-surface-card border border-border-hairline p-1 shadow-md flex flex-col items-center gap-1">
+          <a href="/scout-ui/scout_bi_dashboard/code.html" title="BI Dashboard" aria-label="BI Dashboard" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="/scout-ui/scout_home/code.html" title="Scout Home" aria-label="Scout Home" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          </a>
+          <a href="/scout-ui/scout_ai_chat_results/code.html" title="AI Chat &amp; Results" aria-label="AI Chat &amp; Results" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="/scout-ui/scout_conversions/code.html" title="Conversations" aria-label="Conversations" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+          </a>
+          <a href="/scout-ui/scout_outreach_post_schedule/code.html" title="Outreach &amp; Post Schedule" aria-label="Outreach &amp; Post Schedule" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_calendar</span>
+          </a>
+          <a href="/scout-ui/scout_content_campaign_calendar/code.html" title="Content &amp; Campaign Calendar" aria-label="Content &amp; Campaign Calendar" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          </a>
+          <a href="code.html" title="Creator Search" aria-label="Creator Search" aria-current="page" class="relative h-8 w-8 rounded-full bg-brand-orange text-on-primary flex items-center justify-center shadow-sm transition-opacity duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+            <span class="absolute -left-2 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+          </a>
+          <a href="/scout-ui/scout_global_scouting_reports/code.html" title="Global Scouting &amp; Reports" aria-label="Global Scouting &amp; Reports" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          </a>
+          <a href="/scout-ui/scout_analytics/code.html" title="Marketing Performance Analytics" aria-label="Marketing Performance Analytics" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          </a>
+          <span class="w-5 h-px bg-border-hairline my-0.5" aria-hidden="true"></span>
+          <a href="/scout-ui/scout_settings_tablet/code.html" title="Agent Settings" aria-label="Agent Settings" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Main Content + Right Dark AI Panel -->
+      <main class="flex-1 min-w-0 flex flex-col gap-3.5">
+
+        <!-- Subheader: Detailed Analytics · Creator Search + Search/Filter Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Detailed Analytics · Creator Search</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Unlock Deeper Audience Understanding</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-body-md text-text-subtle absolute left-3" aria-hidden="true">search</span>
+              <input type="text" placeholder="Search by username" aria-label="Search by username" class="h-8 w-44 rounded-full border border-border-hairline bg-surface-card pl-8 pr-3 text-body-sm text-on-surface placeholder:text-text-subtle focus:ring-0 focus:border-text-muted">
+            </div>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-card border border-border-hairline px-3 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+              <span class="h-4 w-4 rounded-full bg-status-scheduled text-on-primary flex items-center justify-center font-label text-label-xs font-bold">f</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Facebook</span>
+              <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 rounded-full bg-surface-card border border-border-hairline px-3 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Monthly</span>
+              <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 rounded-full bg-surface-card border border-border-hairline px-3 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Filters</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 rounded-full bg-surface-card border border-border-hairline px-3 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_vert</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Sort</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Column Split Grid -->
+        <div class="grid grid-cols-1 grid-cols-1 gap-4 flex-1 min-h-0 items-stretch">
+
+          <!-- Left Column: Creator Profile, 4 KPIs, Video Player & Metrics (4 cols) -->
+          <section class="col-span-1 rounded-xl bg-surface-card border border-border-hairline p-4 shadow-sm flex flex-col justify-between gap-4">
+            <!-- Profile Header -->
+            <div class="flex items-start gap-4">
+              <img src="images/image_5.png" alt="White Ocean" class="h-24 w-24 rounded-full object-cover shrink-0 ring-2 ring-border-hairline">
+              <div class="flex flex-col gap-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface uppercase tracking-tight">WHITE OCEAN</h3>
+                  <span class="material-symbols-outlined text-body-md text-status-scheduled" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verified creator">verified</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">@lookatocean</span>
+                <p data-design-text-token="body-sm" class="text-body-sm text-text-muted leading-snug pt-0.5">
+                  Hi, I&#39;m Kobe the Cat — soft paws, loud purrs, and a heart full of mischief. Here to brighten your feed one cozy nap and tiny adventure at a time. ✨
+                </p>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-subtle pt-0.5">Joined Dec 2024</span>
+              </div>
+            </div>
+
+            <!-- 2x2 Creator KPI Grid -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <!-- Total Likes -->
+              <div class="rounded-lg bg-surface-subtle/60 border border-border-hairline p-3 flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Total Likes</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">23.8 M</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">▲ +2.1% <span class="text-text-muted">vs last month</span></span>
+                </div>
+                <span class="h-7 w-7 rounded-sm bg-dark-panel text-on-dark flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+                </span>
+              </div>
+
+              <!-- Reach -->
+              <div class="rounded-lg bg-surface-subtle/60 border border-border-hairline p-3 flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Reach</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">23.8 M</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-alert-text">▼ -2.1% <span class="text-text-muted">vs last month</span></span>
+                </div>
+                <span class="h-7 w-7 rounded-sm bg-dark-panel text-on-dark flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">trending_up</span>
+                </span>
+              </div>
+
+              <!-- Engagement Rate -->
+              <div class="rounded-lg bg-surface-subtle/60 border border-border-hairline p-3 flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Engagement Rate</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">56.31%</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-alert-text">▼ -2.1% <span class="text-text-muted">vs last month</span></span>
+                </div>
+                <span class="h-7 w-7 rounded-sm bg-dark-panel text-on-dark flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">link</span>
+                </span>
+              </div>
+
+              <!-- CTR -->
+              <div class="rounded-lg bg-surface-subtle/60 border border-border-hairline p-3 flex items-start justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">CTR</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">56.31%</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-alert-text">▼ -2.1% <span class="text-text-muted">vs last month</span></span>
+                </div>
+                <span class="h-7 w-7 rounded-sm bg-dark-panel text-on-dark flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">send</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Engagement Tabs + Video Preview & Metrics -->
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-border-hairline pb-2">
+                <div class="flex items-center gap-2">
+                  <button type="button" class="rounded-sm bg-surface-subtle px-2.5 py-1 text-on-surface shadow-sm">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs">Engagement</span>
+                  </button>
+                  <button type="button" class="rounded-sm px-2 py-1 text-text-muted hover:text-on-surface">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs">Completion Rate</span>
+                  </button>
+                  <button type="button" class="rounded-sm px-2 py-1 text-text-muted hover:text-on-surface">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs">Avg. % watched</span>
+                  </button>
+                </div>
+                <button type="button" aria-label="Refresh video stats" class="text-text-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-12 gap-3 items-center">
+                <!-- Video Player Frame (7 cols) -->
+                <div class="col-span-7 relative rounded-lg overflow-hidden aspect-[4/3] bg-dark-panel">
+                  <img src="images/image_6.png" alt="Creator video preview" class="h-full w-full object-cover">
+                  <div class="absolute bottom-2 left-2 right-2 rounded-full bg-surface-card/95 px-2.5 py-1 flex items-center gap-2 shadow-sm">
+                    <span class="material-symbols-outlined text-label-xs text-on-surface" aria-hidden="true">play_arrow</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">00:00</span>
+                    <div class="flex-1 h-1 rounded-full bg-surface-muted relative">
+                      <div class="h-full w-1/4 rounded-full bg-text-muted"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted tabular-nums">45:32</span>
+                    <span class="material-symbols-outlined text-label-xs text-on-surface" aria-hidden="true">volume_up</span>
+                  </div>
+                </div>
+
+                <!-- Right Metrics List (5 cols) -->
+                <div class="col-span-5 flex flex-col gap-1 text-body-sm">
+                  <div class="flex items-center justify-between"><span class="text-text-muted">Total Views</span><span class="font-label text-on-surface tabular-nums">24</span></div>
+                  <div class="flex items-center justify-between"><span class="text-text-muted">Unique Views</span><span class="font-label text-on-surface tabular-nums">8</span></div>
+                  <div class="flex items-center justify-between pt-1"><span class="text-text-muted">Impressions</span><span class="font-label text-on-surface tabular-nums">8</span></div>
+                  <div class="flex items-center justify-between"><span class="text-text-muted">View Rate</span><span class="font-label text-on-surface tabular-nums">72.6%</span></div>
+                  <div class="flex items-center justify-between pt-1"><span class="text-text-muted">Avg. Watch Time</span><span class="font-label text-on-surface tabular-nums">8s</span></div>
+                  <div class="flex items-center justify-between"><span class="text-text-muted">Total Watch Time</span><span class="font-label text-on-surface tabular-nums">32s</span></div>
+                  <div class="flex items-center justify-between pt-1"><span class="text-text-muted">Completion Rate</span><span class="font-label text-on-surface tabular-nums">92%</span></div>
+                  <div class="flex items-center justify-between"><span class="text-text-muted">Avg. % Watched</span><span class="font-label text-on-surface tabular-nums">72.6%</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Middle Column: Audience Demographics, Content Format, Top Performing Content (5 cols) -->
+          <div class="col-span-1 flex flex-col gap-3.5">
+
+            <!-- Card 1: Audience Demographics & Sentiment -->
+            <section class="rounded-xl bg-surface-card border border-border-hairline p-4 shadow-sm flex flex-col gap-3">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Audience Demographics &amp; Sentiment</h3>
+
+              <div class="grid grid-cols-2 gap-5">
+                <!-- Left: Age & Gender -->
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Age</span>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-xs" class="w-9 font-label text-label-xs text-text-muted tabular-nums">18–24</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[54%] rounded-full bg-brand-orange"></div></div>
+                      <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">54%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-xs" class="w-9 font-label text-label-xs text-text-muted tabular-nums">25–34</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[28%] rounded-full bg-brand-orange"></div></div>
+                      <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">28%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-xs" class="w-9 font-label text-label-xs text-text-muted tabular-nums">35+</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[18%] rounded-full bg-brand-orange"></div></div>
+                      <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">18%</span>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Gender</span>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-xs" class="w-11 font-label text-label-xs text-text-muted">Female</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[62%] rounded-full bg-brand-orange"></div></div>
+                      <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">62%</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-xs" class="w-11 font-label text-label-xs text-text-muted">Male</span>
+                      <div class="flex-1 h-1.5 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[38%] rounded-full bg-brand-orange"></div></div>
+                      <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">38%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right: Top Countries & Sentiment Score -->
+                <div class="flex flex-col justify-between gap-3">
+                  <div class="flex flex-col gap-1.5">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Top Countries</span>
+                    <div class="flex items-center justify-between text-body-sm"><span class="text-text-muted">United States</span><span class="font-label text-on-surface tabular-nums">45%</span></div>
+                    <div class="flex items-center justify-between text-body-sm"><span class="text-text-muted">United Kingdom</span><span class="font-label text-on-surface tabular-nums">18%</span></div>
+                    <div class="flex items-center justify-between text-body-sm"><span class="text-text-muted">Canada</span><span class="font-label text-on-surface tabular-nums">12%</span></div>
+                    <div class="flex items-center justify-between text-body-sm"><span class="text-text-muted">Australia</span><span class="font-label text-on-surface tabular-nums">8%</span></div>
+                  </div>
+
+                  <div class="flex flex-col gap-1">
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Sentiment Score</span>
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-status-positive-text tabular-nums">94%</span>
+                      <span data-design-text-token="label-xs" class="inline-flex items-center gap-1 rounded-full bg-status-positive-bg px-2.5 py-0.5 font-label text-label-xs text-status-positive-text">
+                        <span class="material-symbols-outlined text-label-xs" aria-hidden="true">sentiment_satisfied</span>
+                        Positive
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Card 2: Content Format Breakdown -->
+            <section class="rounded-xl bg-surface-card border border-border-hairline p-4 shadow-sm flex flex-col gap-3">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Content Format Breakdown</h3>
+
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-xs" class="w-28 font-label text-label-xs text-text-muted">Reels / Short Video</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[48%] rounded-full bg-brand-orange"></div></div>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">48%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-xs" class="w-28 font-label text-label-xs text-text-muted">Vlogs &amp; Lifestyle</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[32%] rounded-full bg-brand-orange"></div></div>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">32%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span data-design-text-token="label-xs" class="w-28 font-label text-label-xs text-text-muted">Carousel Posts</span>
+                  <div class="flex-1 h-2 rounded-full bg-surface-subtle overflow-hidden"><div class="h-full w-[20%] rounded-full bg-brand-orange"></div></div>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface tabular-nums">20%</span>
+                </div>
+              </div>
+
+              <div class="flex items-end justify-between gap-4 pt-2 border-t border-border-hairline">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Peak engagement times</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface tabular-nums">9:00 am — 12:00 am - 12:00 pm</span>
+                </div>
+                <div class="flex flex-col items-end gap-1">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Engagement consistency</span>
+                  <svg class="w-36 h-6" viewBox="0 0 144 24" aria-label="Engagement consistency sparkline">
+                    <defs>
+                      <linearGradient id="consistencyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FF5719" stop-opacity="0.25"></stop>
+                        <stop offset="100%" stop-color="#FF5719" stop-opacity="0.02"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 22 L20 18 L40 20 L60 15 L82 17 L102 10 L122 13 L144 8 L144 24 L0 24 Z" fill="url(#consistencyGrad)"></path>
+                    <path d="M0 22 L20 18 L40 20 L60 15 L82 17 L102 10 L122 13 L144 8" fill="none" stroke="#FF5719" stroke-width="1.6" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+              </div>
+            </section>
+
+            <!-- Card 3: Top Performing Content -->
+            <section class="rounded-xl bg-surface-card border border-border-hairline p-4 shadow-sm flex flex-col gap-3">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Top Performing Content</h3>
+
+              <div class="grid grid-cols-2 gap-3">
+                <!-- Video 1 -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="relative rounded-md overflow-hidden aspect-video bg-dark-panel">
+                    <img src="images/image_7.png" alt="Cozy morning routine with Kobe" class="h-full w-full object-cover">
+                    <span class="absolute inset-0 flex items-center justify-center">
+                      <span class="h-7 w-7 rounded-full bg-dark-panel/75 text-on-dark flex items-center justify-center">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                      </span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface leading-snug">Cozy morning routine with Kobe</p>
+                  <p data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted tabular-nums">12.4M views · 1.2M likes</p>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="relative rounded-md overflow-hidden aspect-video bg-dark-panel">
+                    <img src="images/image_8.png" alt="Finding tiny adventures" class="h-full w-full object-cover">
+                    <span class="absolute inset-0 flex items-center justify-center">
+                      <span class="h-7 w-7 rounded-full bg-dark-panel/75 text-on-dark flex items-center justify-center">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                      </span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface leading-snug">Finding tiny adventures</p>
+                  <p data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted tabular-nums">8.1M views · 840k likes</p>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="relative rounded-md overflow-hidden aspect-video bg-dark-panel">
+                    <img src="images/image_9.png" alt="Life in the city vlog" class="h-full w-full object-cover">
+                    <span class="absolute inset-0 flex items-center justify-center">
+                      <span class="h-7 w-7 rounded-full bg-dark-panel/75 text-on-dark flex items-center justify-center">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">play_arrow</span>
+                      </span>
+                    </span>
+                  </div>
+                  <p data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface leading-snug">Life in the city vlog</p>
+                  <p data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted tabular-nums">6.2M views · 610k likes</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Dark Obsidian Panel: Creator Outreach & Campaign (3 cols) -->
+          <aside aria-label="Creator Outreach and Campaign" class="col-span-1 rounded-xl bg-dark-panel text-on-dark p-4 shadow-xl flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-center justify-between pb-2 border-b border-dark-elevated">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-dark">Creator Outreach &amp; Campaign</h3>
+                <button type="button" aria-label="Expand creator outreach" class="text-on-dark-muted hover:text-on-dark transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_full</span>
+                </button>
+              </header>
+
+              <!-- Green Alignment Banner -->
+              <div class="rounded-md px-3 py-2 flex items-center gap-2 border" style="background-color: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35);">
+                <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-status-completed">96% Brand Alignment · Elite Tier</span>
+              </div>
+
+              <!-- Partnership Brief Card -->
+              <div class="rounded-lg bg-dark-card border border-dark-elevated p-3 flex flex-col gap-1.5">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark">
+                  Create Partnership Brief for <span style="color: #60A5FA;">@lookatocean</span>:
+                </p>
+                <ul class="text-body-sm text-on-dark-muted flex flex-col gap-0.5">
+                  <li>Folio Type: Creator Brief</li>
+                  <li>Campaign: Q1 Lifestyle Launch</li>
+                  <li>Target Budget: $15,000</li>
+                  <li>Content: 1x Dedicated Video, 2x Stories</li>
+                  <li>Deliverables: Modern/Digital</li>
+                </ul>
+              </div>
+
+              <!-- Verification Checklist -->
+              <div class="flex flex-col gap-2 pt-1">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-dark">Audience compatibility verified <span class="text-on-dark-muted">— 2m ago</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-dark">Brand safety assessment: 98% Safe <span class="text-on-dark-muted">— 5m ago</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-dark">Estimated ROI: 3.8x simulated <span class="text-on-dark-muted">— 12m ago</span></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-body-md" style="color: #F59E0B;" aria-hidden="true">hourglass_top</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-dark">Outreach email draft ready <span class="text-on-dark-muted">— Review pending</span></span>
+                </div>
+
+                <div class="flex items-center gap-2 text-on-dark-muted pt-1">
+                  <button type="button" aria-label="Thumbs up" class="hover:text-on-dark"><span class="material-symbols-outlined text-body-md" aria-hidden="true">thumb_up</span></button>
+                  <button type="button" aria-label="Thumbs down" class="hover:text-on-dark"><span class="material-symbols-outlined text-body-md" aria-hidden="true">thumb_down</span></button>
+                  <button type="button" aria-label="Regenerate" class="hover:text-on-dark"><span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Dark Chat Composer -->
+            <div class="flex flex-col gap-2">
+              <div class="rounded-lg bg-dark-card border border-dark-elevated p-3 flex flex-col gap-3">
+                <input type="text" placeholder="What should we propose to White Ocean?" aria-label="What should we propose to White Ocean?" class="w-full border-0 bg-transparent p-0 text-label-sm text-on-dark placeholder:text-on-dark-muted focus:ring-0">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-on-dark-muted">
+                    <button type="button" aria-label="Add" class="h-6 w-6 rounded-full bg-dark-elevated flex items-center justify-center hover:text-on-dark"><span class="material-symbols-outlined text-label-xs" aria-hidden="true">add</span></button>
+                    <button type="button" aria-label="Attach" class="hover:text-on-dark"><span class="material-symbols-outlined text-body-md" aria-hidden="true">attach_file</span></button>
+                    <button type="button" aria-label="Voice" class="hover:text-on-dark"><span class="material-symbols-outlined text-body-md" aria-hidden="true">mic</span></button>
+                  </div>
+                  <button type="button" aria-label="Send" class="h-7 w-7 rounded-full bg-brand-orange text-on-primary flex items-center justify-center hover:opacity-90">
+                    <span class="material-symbols-outlined text-label-xs" aria-hidden="true">send</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between px-1 text-on-dark-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs inline-flex items-center gap-1">Auto <span class="material-symbols-outlined text-label-xs" aria-hidden="true">keyboard_arrow_down</span></span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">more_horiz</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+
+<script id="scout-page-transitions-script">(function(){document.addEventListener('click',function(event){var link=event.target.closest('a[href]');if(!link||event.defaultPrevented||link.target==='_blank')return;var href=link.getAttribute('href');if(!href||href[0]==='#'||href.indexOf('://')>0||link.hasAttribute('download'))return;event.preventDefault();document.body.classList.add('scout-leaving');window.setTimeout(function(){window.location.href=href;},180);});})();</script><script id="scout-account-binding">(function(){function readUser(){try{var saved=localStorage.getItem('scout_user');if(saved)return JSON.parse(saved);for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i)||'';if(key.indexOf('sb-')===0&&key.endsWith('-auth-token')){var raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw.user)return raw.user;}}}catch(e){}return null}function apply(){var user=readUser();if(!user)return;var meta=user.user_metadata||{};var email=user.email||'';var rawName=user.name||meta.full_name||meta.name||email.split('@')[0]||'Scout User';var name=rawName.indexOf('@')>0?rawName.split('@')[0]:rawName;var parts=name.trim().split(/\s+/).filter(Boolean);var initials=(parts[0]||'S').slice(0,1)+(parts.length>1?parts[parts.length-1].slice(0,1):'');document.querySelectorAll('[aria-label="Agent operator profile"]').forEach(function(el){el.textContent=initials.toUpperCase();el.setAttribute('title',name);el.setAttribute('aria-label',name+' profile');el.style.display='grid';el.style.placeItems='center';el.style.fontWeight='600';});var profileImage=document.querySelector('[data-section="profile"] img[alt]');if(profileImage){var badge=document.createElement('div');badge.className=profileImage.className;badge.textContent=initials.toUpperCase();badge.setAttribute('aria-label',name+' avatar');badge.style.display='grid';badge.style.placeItems='center';badge.style.background='#141414';badge.style.color='#ff5719';badge.style.fontWeight='600';profileImage.replaceWith(badge);}var heading=document.getElementById('profile-heading');if(heading)heading.textContent=name;var form=document.getElementById('profile-form');if(form){var textInputs=form.querySelectorAll('input[type="text"]');if(textInputs[0]){textInputs[0].value=name;textInputs[0].setAttribute('value',name);}if(textInputs[2]){textInputs[2].value='Lead Conversion Agent';textInputs[2].setAttribute('value','Lead Conversion Agent');}if(textInputs[3]){var signature='Best, '+name+' · SCOUT Creator Partnerships';textInputs[3].value=signature;textInputs[3].setAttribute('value',signature);}}document.querySelectorAll('#profile-form input[type="email"]').forEach(function(input){input.value=email;input.setAttribute('value',email);});document.querySelectorAll('[data-user-email]').forEach(function(el){el.textContent=email;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();window.addEventListener('storage',apply);window.setTimeout(apply,500);})();</script></body></html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT Settings — Activity Log (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF5719',
+        'brand-orange-soft': '#FF8B66',
+        'brand-orange-tint': '#FFEDE8',
+        'primary': '#141414',
+        'on-primary': '#FFFFFF',
+        'surface': '#F2F2F0',
+        'on-surface': '#141414',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#E6E6E4',
+        'surface-subtle': '#EAEAE8',
+        'dark-panel': '#141414',
+        'dark-card': '#1F1F1F',
+        'dark-elevated': '#262626',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#A3A3A3',
+        'text-muted': '#666666',
+        'text-subtle': '#6E6E6E',
+        'border-hairline': '#E8E8E6',
+        'status-positive-bg': '#D8F3DC',
+        'status-positive-text': '#2D6A4F',
+        'status-alert-bg': '#FFE5D9',
+        'status-alert-text': '#C92A2A',
+        'status-scheduled': '#3B82F6',
+        'status-completed': '#10B981',
+        'status-upcoming': '#9CA3AF',
+        'danger': '#CA3939',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'metric': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<style id="scout-dock-consistency">
+nav[aria-label="Workspace navigation"] { box-sizing: border-box !important; }
+nav[aria-label="Workspace navigation"] > div { box-sizing: border-box !important; }
+html, body { scrollbar-width: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+body { min-height: 100vh !important; }
+body > div:first-of-type { min-height: 100vh !important; }
+@media (min-width: 900px) and (max-width: 1099px) {
+  body > div:first-of-type { zoom: .82; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1100px) and (max-width: 1599px) {
+  body > div:first-of-type { zoom: .90; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1600px) {
+  body > div:first-of-type { zoom: 1; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 769px) {
+  body > div:first-of-type > section:has(h1 svg) { min-height: 52px !important; height: 52px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 { font-size: 30px !important; line-height: 32px !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 svg { width: 26px !important; height: 26px !important; }
+  body > div:first-of-type > section:has(h1 svg) > div { transform: scale(.80); transform-origin: left center; }
+  body > div:first-of-type > section:has(h1 svg) > div:last-child { transform-origin: right center; }
+}
+@media (min-width: 769px) {
+  nav[aria-label="Workspace navigation"]:not(.fixed) { width: 46px !important; min-width: 46px !important; align-self: flex-start !important; padding-top: 40px !important; position: fixed !important; left: 24px !important; top: 190px !important; z-index: 30 !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) ~ main { margin-left: 70px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) > div { width: 46px !important; min-width: 46px !important; padding: 4px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) a,
+  nav[aria-label="Workspace navigation"]:not(.fixed) button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+@media (max-width: 768px) {
+  nav[aria-label="Workspace navigation"].fixed { left: 12px !important; right: 12px !important; bottom: 12px !important; height: 48px !important; }
+  nav[aria-label="Workspace navigation"].fixed > div { height: 48px !important; min-height: 48px !important; padding: 6px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"].fixed a,
+  nav[aria-label="Workspace navigation"].fixed button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+</style><style id="scout-page-transitions">
+body { --scout-transition: 180ms; }
+body > div:first-of-type { animation: scout-screen-in 360ms cubic-bezier(.2,0,0,1) both; }
+body::after { content:""; position:fixed; z-index:9999; inset:0 0 auto; height:3px; background:#ff5719; transform:scaleX(0); transform-origin:left; opacity:0; pointer-events:none; }
+body.scout-leaving::after { opacity:1; animation: scout-route-progress 180ms cubic-bezier(.2,0,0,1) forwards; }
+body.scout-leaving > div:first-of-type { animation: scout-screen-out 180ms cubic-bezier(.4,0,1,1) both; }
+body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translateX(-5px); opacity:.82; transition: transform 180ms ease, opacity 180ms ease; }
+@keyframes scout-screen-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes scout-screen-out { from { opacity:1; transform:none; } to { opacity:.72; transform:translateY(-4px); } }
+@keyframes scout-route-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { body > div:first-of-type, body.scout-leaving > div:first-of-type { animation:none; } body::after { display:none; } }
+</style></head>
+<body class="min-h-[884px] bg-surface text-on-surface font-body antialiased selection:bg-brand-orange selection:text-on-primary overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] w-full max-w-full max-w-[390px] mx-auto px-3.5 pt-3.5 pb-24 flex flex-col gap-5 relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Navigation & Live Agent Cadence Header (Shell Parity) -->
+    <header class="flex flex-wrap items-center justify-between gap-2.5 z-30">
+      <a href="/scout-ui/scout_bi_dashboard/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Scout BI Home" class="h-11 w-11 shrink-0 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="3" fill="#FF5719"></circle>
+        </svg>
+      </a>
+
+      <div class="flex-1 max-w-full max-w-full h-14 rounded-full bg-dark-panel text-on-dark px-2.5 flex items-center gap-3 shadow-lg">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-dark pl-2.5 pr-1 whitespace-nowrap">Your Schedule</span>
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-dark-elevated px-3.5 py-2 text-on-dark transition-colors duration-state-change ease-state-change hover:bg-dark-card shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">28 Mar</span>
+        </button>
+        <div class="flex-1 h-10 rounded-full bg-brand-orange relative flex items-center px-1.5 gap-2">
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_1.png" alt="Luna Vale" class="h-6 w-6 rounded-full object-cover">
+          </div>
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_2.png" alt="Kairo West" class="h-6 w-6 rounded-full object-cover">
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 mr-4 whitespace-nowrap">1 pm</span>
+          <div class="relative flex items-center shrink-0">
+            <div class="absolute -top-6 left-4 flex flex-col items-center pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-dark-panel text-on-dark px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">2:20 pm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-dark-panel -mt-0.5"></span>
+            </div>
+            <div class="h-8 rounded-full bg-surface-card text-on-surface pl-1 pr-3.5 flex items-center gap-2 shadow-sm">
+              <img src="images/image_3.png" alt="Jax Mercer" class="h-6 w-6 rounded-full object-cover">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">Proposal Review</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 whitespace-nowrap">3:00 pm</span>
+        </div>
+        <button type="button" aria-label="Next outreach slot" class="h-10 w-10 shrink-0 rounded-full bg-dark-elevated text-on-dark flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-card">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-3 h-2 w-2 rounded-full bg-brand-orange ring-2 ring-surface-card"></span>
+        </button>
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Agent operator profile" class="h-11 w-11 overflow-hidden rounded-full bg-surface-card ring-2 ring-surface-card shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <img src="images/image_4.png" alt="Elena Vance" class="h-full w-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Title & Settings Sub-Navigation Row -->
+    <section class="flex flex-wrap items-center justify-between gap-6 pt-1 pb-1">
+      <div class="flex items-center gap-6">
+        <a href="/scout-ui/scout_settings/code.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Settings Overview" class="h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <h1 class="flex items-center font-display text-display-lg-mobile text-on-surface tracking-tight select-none">
+          <span data-design-text-token="display-lg-mobile">SC</span>
+          <svg class="w-10 h-10 mx-0.5 inline-block" viewBox="0 0 40 40" fill="none" aria-label="O">
+            <circle cx="20" cy="20" r="16.5" stroke="#FF5719" stroke-width="3.5" fill="#FFFFFF"></circle>
+            <circle cx="20" cy="20" r="10.5" stroke="#FF5719" stroke-width="3"></circle>
+            <circle cx="20" cy="20" r="4.5" fill="#FF5719"></circle>
+            <path d="M20 20L32 8" stroke="#141414" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="display-lg-mobile">UT</span>
+        </h1>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-dark-elevated text-on-dark" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">add</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+      </div>
+
+      <!-- Settings Environment Sub-Navigation -->
+      <nav aria-label="Settings sections" class="flex flex-wrap items-center gap-2">
+        <a href="/scout-ui/scout_settings/code.html" class="rounded-full bg-surface-muted px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+        </a>
+        <a href="../scout-settings-profile/ScoutSettingsProfile.html" class="rounded-full bg-surface-muted px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Profile</span>
+        </a>
+        <a href="../scout-settings-integrations/ScoutSettingsIntegrations.html" class="rounded-full bg-surface-muted px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Integrations</span>
+        </a>
+        <a href="code.html" aria-current="page" class="rounded-full bg-primary px-4 py-2 text-on-primary shadow-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Activity Log</span>
+        </a>
+        <a href="../scout-settings-notifications/ScoutSettingsNotifications.html" class="rounded-full bg-surface-muted px-4 py-2 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Notifications</span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- Main Workspace Area -->
+    <div class="relative flex gap-6 flex-1 min-h-0">
+
+      <!-- Compact Left Vertical Floating Pill Dock -->
+      
+
+      <!-- Activity Log Micro-Page Content -->
+      <main class="flex-1 min-w-0 flex flex-col gap-5 pb-6">
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Activity Log</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Chronological record of operator actions, creator pipeline updates, and system syncs.</p>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2" id="activity-filters">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="all" type="button" class="log-filter rounded-full bg-surface-card px-4 py-1.5 text-on-surface shadow-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All Events</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="user" type="button" class="log-filter rounded-full bg-surface-muted px-4 py-1.5 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+              <span data-design-text-token="label-md" class="font-label text-label-md">User Actions</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="system" type="button" class="log-filter rounded-full bg-surface-muted px-4 py-1.5 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+              <span data-design-text-token="label-md" class="font-label text-label-md">System Events</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="security" type="button" class="log-filter rounded-full bg-surface-muted px-4 py-1.5 text-on-surface transition-colors duration-state-change hover:bg-surface-card">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Security</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 grid-cols-1 gap-6 items-start">
+
+          <!-- Left 8 Columns: Event Timeline List -->
+          <section aria-label="Recent activity events" class="col-span-1 rounded-xl bg-surface-card p-6 shadow-sm flex flex-col divide-y divide-border-hairline">
+
+            <!-- Event 1 -->
+            <article data-kind="user" class="log-row flex flex-wrap items-center justify-between gap-2.5 py-4 first:pt-0">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="h-10 w-10 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_edit</span>
+                </span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance updated Outreach Signature</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Profile Management · Enterprise Partnerships</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-xs" class="rounded-full bg-surface px-2.5 py-1 font-label text-label-xs text-on-surface">User Action</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-text-muted">28 Mar · 2:14 pm</span>
+              </div>
+            </article>
+
+            <!-- Event 2 -->
+            <article data-kind="system" class="log-row flex flex-wrap items-center justify-between gap-2.5 py-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="h-10 w-10 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+                </span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">YouTube Data API synced 14,200 creator profiles</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Automated Cron · 200 OK in 420ms</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-1 font-label text-label-xs text-status-positive-text">System</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-text-muted">28 Mar · 2:05 pm</span>
+              </div>
+            </article>
+
+            <!-- Event 3 -->
+            <article data-kind="security" class="log-row flex flex-wrap items-center justify-between gap-2.5 py-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="h-10 w-10 shrink-0 rounded-full bg-status-alert-bg text-status-alert-text flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">key</span>
+                </span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Slack #scout-deals webhook token expiring in 3 days</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">API Integrations · Rotation recommended</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-xs" class="rounded-full bg-status-alert-bg px-2.5 py-1 font-label text-label-xs text-status-alert-text">Security</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-text-muted">28 Mar · 1:40 pm</span>
+              </div>
+            </article>
+
+            <!-- Event 4 -->
+            <article data-kind="user" class="log-row flex flex-wrap items-center justify-between gap-2.5 py-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="h-10 w-10 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">description</span>
+                </span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Jax Mercer proposal moved to Contract Review</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Conversions Pipeline · Q2 Campaign</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-xs" class="rounded-full bg-surface px-2.5 py-1 font-label text-label-xs text-on-surface">User Action</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-text-muted">28 Mar · 12:18 pm</span>
+              </div>
+            </article>
+
+            <!-- Event 5 -->
+            <article data-kind="system" class="log-row flex flex-wrap items-center justify-between gap-2.5 py-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="h-10 w-10 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+                </span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">HubSpot CRM two-way deal sync completed</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">System Event · 18 records updated</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-xs" class="rounded-full bg-status-positive-bg px-2.5 py-1 font-label text-label-xs text-status-positive-text">System</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-text-muted">28 Mar · 11:02 am</span>
+              </div>
+            </article>
+
+            <!-- Event 6 -->
+            <article data-kind="user" class="log-row flex flex-wrap items-center justify-between gap-2.5 pt-4 pb-0">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="h-10 w-10 shrink-0 rounded-full bg-surface text-on-surface flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                </span>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Elena Vance exported Q1 Global Scouting Report</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Global Reports · North America &amp; EMEA</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span data-design-text-token="label-xs" class="rounded-full bg-surface px-2.5 py-1 font-label text-label-xs text-on-surface">User Action</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-text-muted">28 Mar · 9:45 am</span>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- Right 4 Columns: Audit Summary Panel -->
+          <aside class="col-span-1 flex flex-col gap-5">
+            <section class="rounded-xl bg-dark-panel text-on-dark p-6 shadow-lg flex flex-col gap-5">
+              <div class="flex items-center justify-between">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-dark">24h Audit Summary</h3>
+                <span data-design-text-token="label-xs" class="rounded-full bg-dark-elevated px-2.5 py-1 font-label text-label-xs text-on-dark-muted">Live</span>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3">
+                <div class="rounded-lg bg-dark-card p-3.5">
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-dark-muted">User Actions</p>
+                  <p data-design-text-token="metric-lg-mobile" class="font-metric text-metric-lg-mobile tabular-nums text-on-dark mt-1">16</p>
+                </div>
+                <div class="rounded-lg bg-dark-card p-3.5">
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-dark-muted">System Syncs</p>
+                  <p data-design-text-token="metric-lg-mobile" class="font-metric text-metric-lg-mobile tabular-nums text-on-dark mt-1">31</p>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-dark-card p-4 flex items-center justify-between">
+                <div>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-dark">Security Notices</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-dark-muted">1 expiring webhook token</p>
+                </div>
+                <span data-design-text-token="label-xs" class="rounded-full bg-status-alert-bg px-2.5 py-1 font-label text-label-xs text-status-alert-text">1 Alert</span>
+              </div>
+
+              <button id="export-audit-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-surface-card px-5 py-2.5 text-on-surface transition-colors duration-state-change hover:bg-surface-muted">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Export Audit Log</span>
+              </button>
+            </section>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var filters = document.querySelectorAll('.log-filter');
+      var rows = document.querySelectorAll('.log-row');
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter');
+          filters.forEach(function (f) {
+            f.classList.remove('bg-surface-card', 'shadow-sm');
+            f.classList.add('bg-surface-muted');
+          });
+          btn.classList.remove('bg-surface-muted');
+          btn.classList.add('bg-surface-card', 'shadow-sm');
+
+          rows.forEach(function (row) {
+            row.hidden = !(target === 'all' || row.getAttribute('data-kind') === target);
+          });
+        });
+      });
+
+      var exportBtn = document.getElementById('export-audit-btn');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', function () {
+          var lbl = exportBtn.querySelector('span:last-child');
+          if (!lbl) return;
+          var orig = lbl.textContent;
+          lbl.textContent = 'Audit Prepared';
+          setTimeout(function () { lbl.textContent = orig; }, 1600);
+        });
+      }
+    })();
+  </script>
+  <nav aria-label="Workspace navigation" class="fixed bottom-3 inset-x-3 z-40 flex justify-center pointer-events-none">
+      <div class="pointer-events-auto max-w-full overflow-x-auto rounded-full bg-surface-card/95 backdrop-blur-md border border-border-hairline p-1.5 shadow-lg flex items-center gap-1" style="scrollbar-width: none;">
+        <a href="/scout-ui/scout_bi_dashboard_mobile/code.html" title="BI Dashboard" aria-label="BI Dashboard" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+          </a>
+        <a href="/scout-ui/scout_home_mobile/code.html" title="Scout Home" aria-label="Scout Home" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          </a>
+        <a href="/scout-ui/scout_ai_chat_mobile/code.html" title="AI Chat &amp; Results" aria-label="AI Chat &amp; Results" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          </a>
+        <a href="/scout-ui/scout_conversions_mobile/code.html" title="Conversations" aria-label="Conversations" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+          </a>
+        <a href="/scout-ui/scout_outreach_post_schedule_mobile/code.html" title="Outreach &amp; Post Schedule" aria-label="Outreach &amp; Post Schedule" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_calendar</span>
+          </a>
+        <a href="/scout-ui/scout_campaign_calendar_mobile/code.html" title="Content &amp; Campaign Calendar" aria-label="Content &amp; Campaign Calendar" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          </a>
+        <a href="/scout-ui/scout_creator_search_mobile/code.html" title="Creator Search" aria-label="Creator Search" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+          </a>
+        <a href="/scout-ui/scout_global_reports_mobile/code.html" title="Global Scouting &amp; Reports" aria-label="Global Scouting &amp; Reports" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          </a>
+        <a href="/scout-ui/scout_analytics_mobile/code.html" title="Marketing Performance Analytics" aria-label="Marketing Performance Analytics" class="shrink-0 h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          </a>
+        <a href="/scout-ui/scout_settings_mobile/code.html" title="Agent Settings" aria-label="Agent Settings" aria-current="page" class="shrink-0 h-8 w-8 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm transition-colors duration-state-change hover:bg-dark-elevated">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          </a>
+      </div>
+    </nav>
+
+
+<script id="scout-page-transitions-script">(function(){document.addEventListener('click',function(event){var link=event.target.closest('a[href]');if(!link||event.defaultPrevented||link.target==='_blank')return;var href=link.getAttribute('href');if(!href||href[0]==='#'||href.indexOf('://')>0||link.hasAttribute('download'))return;event.preventDefault();document.body.classList.add('scout-leaving');window.setTimeout(function(){window.location.href=href;},180);});})();</script><script id="scout-account-binding">(function(){function readUser(){try{var saved=localStorage.getItem('scout_user');if(saved)return JSON.parse(saved);for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i)||'';if(key.indexOf('sb-')===0&&key.endsWith('-auth-token')){var raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw.user)return raw.user;}}}catch(e){}return null}function apply(){var user=readUser();if(!user)return;var meta=user.user_metadata||{};var email=user.email||'';var rawName=user.name||meta.full_name||meta.name||email.split('@')[0]||'Scout User';var name=rawName.indexOf('@')>0?rawName.split('@')[0]:rawName;var parts=name.trim().split(/\s+/).filter(Boolean);var initials=(parts[0]||'S').slice(0,1)+(parts.length>1?parts[parts.length-1].slice(0,1):'');document.querySelectorAll('[aria-label="Agent operator profile"]').forEach(function(el){el.textContent=initials.toUpperCase();el.setAttribute('title',name);el.setAttribute('aria-label',name+' profile');el.style.display='grid';el.style.placeItems='center';el.style.fontWeight='600';});var profileImage=document.querySelector('[data-section="profile"] img[alt]');if(profileImage){var badge=document.createElement('div');badge.className=profileImage.className;badge.textContent=initials.toUpperCase();badge.setAttribute('aria-label',name+' avatar');badge.style.display='grid';badge.style.placeItems='center';badge.style.background='#141414';badge.style.color='#ff5719';badge.style.fontWeight='600';profileImage.replaceWith(badge);}var heading=document.getElementById('profile-heading');if(heading)heading.textContent=name;var form=document.getElementById('profile-form');if(form){var textInputs=form.querySelectorAll('input[type="text"]');if(textInputs[0]){textInputs[0].value=name;textInputs[0].setAttribute('value',name);}if(textInputs[2]){textInputs[2].value='Lead Conversion Agent';textInputs[2].setAttribute('value','Lead Conversion Agent');}if(textInputs[3]){var signature='Best, '+name+' · SCOUT Creator Partnerships';textInputs[3].value=signature;textInputs[3].setAttribute('value',signature);}}document.querySelectorAll('#profile-form input[type="email"]').forEach(function(input){input.value=email;input.setAttribute('value',email);});document.querySelectorAll('[data-user-email]').forEach(function(el){el.textContent=email;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();window.addEventListener('storage',apply);window.setTimeout(apply,500);})();</script></body></html>

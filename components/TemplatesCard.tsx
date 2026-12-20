@@ -298,24 +298,21 @@ export default function TemplatesCard({
 
             {templateGroups.map(({ group: name, items }) => {
               const activeHere = items.some((t) => t.meta.id === activeTemplateId);
-              const isOpen = openGroup === name;
+              // Motion families are always visible in the scrollable library.
+              // The category heading remains as a visual divider, but no
+              // repeated click is needed to reveal its previews.
+              const isOpen = true;
               const panelId = `template-group-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
               return (
                 <div key={name} className={`tpl-accordion ${isOpen ? 'open' : ''}`}>
-                  <button
-                    className={`tpl-item ${activeHere || isOpen ? 'active' : ''}`}
-                    onClick={() => setOpenGroup(isOpen ? null : name)}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                  >
+                  <div className={`tpl-item tpl-category-heading ${activeHere ? 'active' : ''}`}>
                     <span className="tpl-name">{name}</span>
                     {/* A family is new if any of its presets is, so the marker
                         shows on the collapsed list without opening the group. */}
                     {items.some((t) => t.meta.isNew) && <span className="tpl-new-inline">NEW</span>}
                     <span className="tpl-group-count">{items.length}</span>
-                    <span className="tpl-accordion-chevron"><Chevron /></span>
-                  </button>
-                  {isOpen && (
+                  </div>
+                  {
                     <div id={panelId} className="tpl-grid tpl-grid-accordion">
                       {items.map((t) => (
                         <TemplateCard
@@ -329,7 +326,7 @@ export default function TemplatesCard({
                         />
                       ))}
                     </div>
-                  )}
+                  }
                 </div>
               );
             })}

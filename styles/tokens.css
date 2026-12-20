@@ -7,42 +7,42 @@
    ============================================================ */
 :root {
   /* ---- Surfaces ---- */
-  --stage:      #e5e7eb;   /* canvas area behind the preview */
+  --stage:      #f2f2f0;   /* warm stone canvas */
   /* Grid on the stage backdrop. Without it the canvas edge vanishes
      whenever the scene background matches --stage — which the defaults do
      exactly, in dark mode (#0d0d0d on #0d0d0d). */
-  --stage-dot:  rgba(0,0,0,0.085);
+  --stage-dot:  rgba(20,20,20,0.075);
   /* 1px ring around the canvas, so the frame edge is stated outright rather
      than inferred from where the dot grid stops. */
-  --stage-edge: rgba(0,0,0,0.16);
+  --stage-edge: rgba(20,20,20,0.14);
   /* Soft lift under the canvas, so it reads as sitting above the dotted
      backdrop rather than being cut into it. */
-  --stage-shadow: rgba(0,0,0,0.12);
+  --stage-shadow: rgba(20,20,20,0.28);
   --card:       #ffffff;   /* panels */
-  --card-inset: #f3f4f6;   /* input tracks / wells / segmented bg */
-  --card-thumb: #e5e7eb;   /* hover chips, kbd chip */
-  --card-soft:  #f9fafb;   /* template cards, easing editor bg */
-  --frame:      #e5e7eb;   /* canvas frame / thumb backdrop */
-  --line:       #e5e7eb;   /* hairline dividers, panel borders */
-  --line-soft:  rgba(0,0,0,0.12); /* vertical separators (timeline) */
+  --card-inset: #eaeae8;   /* input tracks / wells / segmented bg */
+  --card-thumb: #e6e6e4;   /* hover chips, kbd chip */
+  --card-soft:  #f2f2f0;   /* template cards, easing editor bg */
+  --frame:      #e6e6e4;   /* canvas frame / thumb backdrop */
+  --line:       #e8e8e6;   /* hairline dividers, panel borders */
+  --line-soft:  rgba(20,20,20,0.12); /* vertical separators (timeline) */
   --handle:     #b9bfcb;   /* slider handle bar + fill border */
 
   /* ---- Text ---- */
-  --fg:        #111827;    /* active / selected */
-  --fg-body:   #111827;    /* primary readouts (time current, slider value) */
-  --fg-label:  #374151;    /* control labels (13px) */
-  --fg-value:  #111827;    /* slider values (12px) */
-  --fg-muted:  #6b7280;    /* eyebrows, secondary text */
-  --fg-faint:  #9ca3af;    /* inactive segments, placeholders, ruler */
+  --fg:        #141414;    /* active / selected */
+  --fg-body:   #141414;    /* primary readouts */
+  --fg-label:  #141414;    /* control labels */
+  --fg-value:  #141414;    /* slider values */
+  --fg-muted:  #666666;    /* eyebrows, secondary text */
+  --fg-faint:  #6e6e6e;    /* inactive segments, placeholders, ruler */
 
   /* ---- Segmented / pills active thumb ---- */
-  --seg-active-bg: #111827;
+  --seg-active-bg: #ff5719;
   --seg-active-fg: #ffffff;
 
   /* ---- Inverse (Export button, play button, logo) ---- */
-  --inverse-bg:   #111827;
+  --inverse-bg:   #141414;
   --inverse-fg:   #ffffff;
-  --chip-bg:      #374151; /* playhead chip + line */
+  --chip-bg:      #ff5719; /* playhead chip + line */
   --chip-fg:      #ffffff;
 
   /* ---- Beta marker (unfinished feature) — sits on the active dark tab ---- */
@@ -66,11 +66,11 @@
   --gz-label:     #0f1319;                 /* letters on the filled balls */
 
   /* ---- Radii — the design is fully square ---- */
-  --r-card:  0px;
-  --r-ctrl:  0px;
-  --r-seg:   0px;
-  --r-chip:  0px;
-  --r-nav:   0px;
+  --r-card:  24px;
+  --r-ctrl:  12px;
+  --r-seg:   9999px;
+  --r-chip:  9999px;
+  --r-nav:   9999px;
 
   /* ---- Type scale (Inter) ---- */
   --fs-label: 13px;  /* control labels, lh 19.5 */
@@ -100,6 +100,7 @@
 
   /* ---- Motion ---- */
   --t-fast: 120ms;
+  --t-surface: 240ms;
   /* Sliding segmented highlight. Both values are measured off the reference
      capture, not guessed: 14.6 frames at 30 fps, and a curve fitted to 29
      samples across two transitions (rms .037 — every named ease, expo /
@@ -138,18 +139,18 @@
 }
 
 :root[data-theme="dark"] {
-  --stage:      #0d0d0d;
+  --stage:      #141414;
   --stage-dot:  rgba(255,255,255,0.085);
   --stage-edge: rgba(255,255,255,0.18);
   /* Heavier than light mode: a black shadow on a near-black stage (#0d0d0d)
      has very little room to darken before it stops reading at all. */
   --stage-shadow: rgba(0,0,0,0.55);
-  --card:       #171717;
-  --card-inset: #232323;
+  --card:       #1f1f1f;
+  --card-inset: #262626;
   --card-thumb: #2d2d2d;
   --card-soft:  #1f1f1f;
-  --frame:      #0d0d0d;
-  --line:       #303030;
+  --frame:      #141414;
+  --line:       #3a3a3a;
   --line-soft:  rgba(255,255,255,0.14);
   --handle:     #595959;
   --fg:        #ffffff;
@@ -173,7 +174,7 @@
   --sl-fill-edge: var(--handle);
   --sl-handle-on: var(--fg-body);
   --sl-value-on:  var(--fg-value);
-  --seg-active-bg: #2d2d2d;
+  --seg-active-bg: #ff5719;
   --seg-active-fg: #ffffff;
   --inverse-bg: #ffffff;
   --inverse-fg: #111111;

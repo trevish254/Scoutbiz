@@ -1,0 +1,813 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT — Outreach &amp; Post Schedule</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF5719',
+        'brand-orange-soft': '#FF8B66',
+        'brand-orange-tint': '#FFEDE8',
+        'primary': '#141414',
+        'on-primary': '#FFFFFF',
+        'surface': '#F2F2F0',
+        'on-surface': '#141414',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#E6E6E4',
+        'surface-subtle': '#EAEAE8',
+        'dark-panel': '#141414',
+        'dark-card': '#1F1F1F',
+        'dark-elevated': '#262626',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#A3A3A3',
+        'text-muted': '#666666',
+        'text-subtle': '#6E6E6E',
+        'border-hairline': '#E8E8E6',
+        'status-positive-bg': '#D8F3DC',
+        'status-positive-text': '#2D6A4F',
+        'status-alert-bg': '#FFE5D9',
+        'status-alert-text': '#C92A2A',
+        'status-scheduled': '#3B82F6',
+        'status-completed': '#10B981',
+        'status-upcoming': '#9CA3AF',
+        'danger': '#CA3939',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'metric': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-brand-orange selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-4 relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation & Live Schedule Header (Shared Shell) -->
+    <header class="flex items-center justify-between gap-4 z-30">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Scout BI Home" class="h-11 w-11 shrink-0 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="3" fill="#FF5719"></circle>
+        </svg>
+      </button>
+
+      <!-- Center Obsidian Cadence Pill Bar -->
+      <div class="flex-1 max-w-[1060px] h-14 rounded-full bg-dark-panel text-on-dark px-2.5 flex items-center gap-3 shadow-lg">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-dark pl-2.5 pr-1 whitespace-nowrap">Your Schedule</span>
+
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-dark-elevated px-3.5 py-2 text-on-dark transition-colors duration-state-change ease-state-change hover:bg-dark-card shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">28 Mar</span>
+        </button>
+
+        <div class="flex-1 h-10 rounded-full bg-brand-orange relative flex items-center px-1.5 gap-2">
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_1.png" alt="Luna Vale" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_2.png" alt="Kairo West" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 mr-4 whitespace-nowrap">1 pm</span>
+
+          <div class="relative flex items-center shrink-0">
+            <div class="absolute -top-6 left-4 flex flex-col items-center pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-dark-panel text-on-dark px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">2:20 pm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-dark-panel -mt-0.5"></span>
+            </div>
+            <div class="h-8 rounded-full bg-surface-card text-on-surface pl-1 pr-3.5 flex items-center gap-2 shadow-sm">
+              <img src="images/image_3.png" alt="Jax Mercer" class="h-6 w-6 rounded-full object-cover">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">Proposal Review</span>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 whitespace-nowrap">3:00 pm</span>
+        </div>
+
+        <button type="button" aria-label="Next outreach slot" class="h-10 w-10 shrink-0 rounded-full bg-dark-elevated text-on-dark flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-card">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Right Global Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-3 h-2 w-2 rounded-full bg-brand-orange ring-2 ring-surface-card"></span>
+        </button>
+
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Agent operator profile" class="h-11 w-11 overflow-hidden rounded-full bg-surface-card ring-2 ring-surface-card shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <img src="images/image_4.png" alt="Lead Conversion Agent" class="h-full w-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Title, "+ New" CTA & Top Pipeline KPIs Row -->
+    <section class="flex flex-wrap items-center gap-8 pt-0.5">
+      <div class="flex items-center gap-6">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 class="flex items-center font-display text-display-lg text-on-surface tracking-tight select-none">
+          <span data-design-text-token="display-lg">SC</span>
+          <svg class="w-10 h-10 mx-0.5 inline-block" viewBox="0 0 40 40" fill="none" aria-label="O">
+            <circle cx="20" cy="20" r="16.5" stroke="#FF5719" stroke-width="3.5" fill="#FFFFFF"></circle>
+            <circle cx="20" cy="20" r="10.5" stroke="#FF5719" stroke-width="3"></circle>
+            <circle cx="20" cy="20" r="4.5" fill="#FF5719"></circle>
+            <path d="M20 20L32 8" stroke="#141414" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="display-lg">UT</span>
+        </h1>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-dark-elevated text-on-dark" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">add</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+      </div>
+
+      <!-- Inline Pipeline KPIs -->
+      <div class="flex items-center gap-8 ml-2">
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface">34</span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Leads</span>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">+4-6</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface">12</span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Engaged</span>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-alert-text">+2</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface">3</span>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Pending</span>
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-alert-text">+1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Area: Upgraded Left Pill Dock + Outreach & Post Schedule -->
+    <div class="relative flex gap-5 flex-1 min-h-0">
+
+      <!-- Compact Left Vertical Floating Pill Dock -->
+      <nav aria-label="Workspace navigation" class="flex flex-col items-center pt-10 shrink-0">
+        <div class="rounded-full bg-surface-card border border-border-hairline p-1 shadow-md flex flex-col items-center gap-1">
+          <a href="../scout-bi-dashboard/ScoutBiDashboard.html" title="BI Dashboard" aria-label="BI Dashboard" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="../scout-home/ScoutHome.html" title="Scout Home" aria-label="Scout Home" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          </a>
+          <a href="../scout-ai-chat/ScoutAiChat.html" title="AI Chat &amp; Results" aria-label="AI Chat &amp; Results" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="../scout-conversions/ScoutConversions.html" title="Conversations" aria-label="Conversations" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+          </a>
+          <a href="ScoutSchedule.html" title="Outreach &amp; Post Schedule" aria-label="Outreach &amp; Post Schedule" aria-current="page" class="relative h-8 w-8 rounded-full bg-brand-orange text-on-primary flex items-center justify-center shadow-sm transition-opacity duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_calendar</span>
+            <span class="absolute -left-2 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+          </a>
+          <a href="../scout-campaign-calendar/ScoutCampaignCalendar.html" title="Content &amp; Campaign Calendar" aria-label="Content &amp; Campaign Calendar" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          </a>
+          <a href="../scout-creator-search/ScoutCreatorSearch.html" title="Creator Search" aria-label="Creator Search" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+          </a>
+          <a href="../scout-global-reports/ScoutGlobalReports.html" title="Global Scouting &amp; Reports" aria-label="Global Scouting &amp; Reports" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          </a>
+          <a href="../scout-analytics/ScoutAnalytics.html" title="Marketing Performance Analytics" aria-label="Marketing Performance Analytics" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          </a>
+          <span class="w-5 h-px bg-border-hairline my-0.5" aria-hidden="true"></span>
+          <button type="button" title="Agent Settings" aria-label="Agent Settings" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Main Schedule Content -->
+      <main class="flex-1 min-w-0 flex flex-col gap-3.5">
+
+        <!-- Subheader: Outreach & Post Schedule + Channel Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Outreach &amp; Post Schedule</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-text-muted">Manage and queue client communications &amp; content</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" id="schedule-channel-tabs">
+            <button type="button" class="schedule-tab rounded-full bg-surface-card border border-border-hairline px-3.5 py-1.5 text-on-surface shadow-sm transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">All Channels</span>
+            </button>
+            <button type="button" class="schedule-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">LinkedIn</span>
+            </button>
+            <button type="button" class="schedule-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">X / Twitter</span>
+            </button>
+            <button type="button" class="schedule-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Instagram</span>
+            </button>
+            <button type="button" class="schedule-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Facebook</span>
+            </button>
+            <button type="button" class="schedule-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Drafts</span>
+            </button>
+            <button type="button" class="schedule-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Scheduled</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Region Schedule Workspace: Channels + Calendar + Floating Create Post & Preview -->
+        <div class="relative flex flex-col lg:flex-row gap-3.5 flex-1 min-h-0 items-stretch">
+
+          <!-- Left Column: Channels -->
+          <aside class="w-full lg:w-[210px] shrink-0 rounded-xl bg-surface-card border border-border-hairline p-3 shadow-sm flex flex-col gap-2.5">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface px-0.5">Channels</h3>
+
+            <button type="button" class="w-full rounded-lg border border-border-hairline bg-surface-card py-1.5 px-3 text-on-surface flex items-center justify-center gap-1.5 hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add Channel</span>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="flex-1 rounded-lg bg-brand-orange text-on-primary py-1.5 px-2.5 flex items-center justify-center gap-1 shadow-sm hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Create Post</span>
+              </button>
+              <button type="button" aria-label="AI Post Assistant" class="h-8 w-8 shrink-0 rounded-lg bg-brand-orange text-on-primary flex items-center justify-center shadow-sm hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+              </button>
+            </div>
+
+            <!-- Channel Accounts List -->
+            <div class="flex flex-col gap-2 pt-1">
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_3.png" alt="Kristin Watson LinkedIn" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-status-scheduled text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">in</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_2.png" alt="Kristin Watson Instagram" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-brand-orange text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">S</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_5.png" alt="Kristin Watson Facebook" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-status-scheduled text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">f</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_6.png" alt="Kristin Watson WhatsApp" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-status-completed text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">W</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_1.png" alt="Kristin Watson YouTube" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-danger text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">Y</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_7.png" alt="Kristin Watson X" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-primary text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">X</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <!-- Team Group -->
+              <div class="flex items-center justify-between pt-2 text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs">Team</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_up</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_3.png" alt="Kristin Watson Team" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-status-completed text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">★</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <!-- Personal Group -->
+              <div class="flex items-center justify-between pt-2 text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs">Personal</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_up</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_2.png" alt="Kristin Watson Personal" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-primary text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">J</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 py-0.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="relative shrink-0">
+                    <img src="images/image_1.png" alt="Kristin Watson Personal IG" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-brand-orange text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">I</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate">Kristin Watson</span>
+                </div>
+                <button type="button" aria-label="Channel options" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span></button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Middle Column: Calendar Timeline -->
+          <section class="w-full lg:w-[245px] shrink-0 rounded-xl bg-surface-card border border-border-hairline shadow-sm flex flex-col overflow-hidden">
+            <div class="px-4 pt-3.5 pb-2.5">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Calendar</h3>
+            </div>
+
+            <!-- Header: GMT+6 | Mon 28 Mar -->
+            <div class="grid grid-cols-[54px_1fr] border-y border-border-hairline bg-surface-subtle/40 text-text-muted">
+              <div class="py-2 px-2 text-center border-r border-border-hairline">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs">GMT+6</span>
+              </div>
+              <div class="py-2 px-3">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Mon 28 Mar</span>
+              </div>
+            </div>
+
+            <!-- Hourly Slots -->
+            <div class="flex-1 grid grid-cols-[54px_1fr] divide-y divide-border-hairline">
+              <!-- 9 AM (with Scheduled Post Card) -->
+              <div class="py-3 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">9 AM</span>
+              </div>
+              <div class="p-2 bg-surface-subtle/20">
+                <div class="rounded-lg bg-surface-card border border-border-hairline p-2.5 shadow-sm flex flex-col gap-1 max-w-[168px]">
+                  <div class="flex items-center gap-1.5">
+                    <div class="relative shrink-0">
+                      <img src="images/image_2.png" alt="Kristin Watson" class="h-5 w-5 rounded-full object-cover">
+                      <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-brand-orange ring-1 ring-surface-card"></span>
+                    </div>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs font-semibold text-on-surface truncate">Kristin Watson</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-on-surface">Good morning everyone!</p>
+                  <div class="flex items-center gap-1 text-text-muted pt-0.5">
+                    <span class="material-symbols-outlined text-label-xs" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">9:00 AM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 10 AM -->
+              <div class="py-4 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">10 AM</span>
+              </div>
+              <div class="bg-surface-subtle/20"></div>
+
+              <!-- 11 AM -->
+              <div class="py-4 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">11 AM</span>
+              </div>
+              <div class="bg-surface-subtle/20"></div>
+
+              <!-- 12 PM -->
+              <div class="py-4 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">12 PM</span>
+              </div>
+              <div class="bg-surface-subtle/20"></div>
+
+              <!-- 1 PM -->
+              <div class="py-4 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">1 PM</span>
+              </div>
+              <div class="bg-surface-subtle/20"></div>
+
+              <!-- 2 PM -->
+              <div class="py-4 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">2 PM</span>
+              </div>
+              <div class="bg-surface-subtle/20"></div>
+
+              <!-- 3 PM -->
+              <div class="py-4 px-2 text-center border-r border-border-hairline text-text-muted">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">3 PM</span>
+              </div>
+              <div class="bg-surface-subtle/20"></div>
+            </div>
+          </section>
+
+          <!-- Right Elevated Split Card: Create Post + Post Preview -->
+          <section class="flex-1 min-w-0 lg:-ml-6 z-10 rounded-xl bg-surface-card border border-border-hairline shadow-lg grid grid-cols-1 xl:grid-cols-12 overflow-hidden">
+
+            <!-- Create Post Composer (Left 7 cols) -->
+            <div class="xl:col-span-7 flex flex-col justify-between bg-surface-card">
+              <div class="px-5 pt-4 pb-3 border-b border-border-hairline">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Create Post</h3>
+              </div>
+
+              <div class="p-4 flex flex-col gap-3 flex-1">
+                <!-- Channel Account Avatar Selector Strip -->
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="relative shrink-0 rounded-full ring-2 ring-brand-orange ring-offset-1">
+                    <img src="images/image_3.png" alt="Account 1" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-status-scheduled text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">in</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_2.png" alt="Account 2" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-brand-orange text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">S</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_5.png" alt="Account 3" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-primary text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">K</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_6.png" alt="Account 4" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-status-completed text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">W</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_1.png" alt="Account 5" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-danger text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">Y</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_7.png" alt="Account 6" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-primary text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">S</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_4.png" alt="Account 7" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-status-scheduled text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">f</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_3.png" alt="Account 8" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-status-completed text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">4</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_2.png" alt="Account 9" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-danger text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">Y</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_5.png" alt="Account 10" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-brand-orange text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">S</span>
+                  </button>
+                  <button type="button" class="relative shrink-0 rounded-full opacity-90 hover:opacity-100">
+                    <img src="images/image_6.png" alt="Account 11" class="h-7 w-7 rounded-full object-cover">
+                    <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-primary text-on-primary flex items-center justify-center text-[7px] font-bold ring-1 ring-surface-card">G</span>
+                  </button>
+                </div>
+
+                <!-- Post 1 Main Editor Card -->
+                <div class="rounded-lg border border-border-hairline bg-surface-card p-3 flex flex-col gap-2.5">
+                  <div contenteditable="true" class="outline-none text-body-sm text-on-surface space-y-2 leading-relaxed">
+                    <p>Wishing you a day filled with peace, positivity, and small moments of happiness. Life doesn&#39;t have to be perfect to feel good—sometimes the little things are enough.</p>
+                    <p>No matter what you&#39;re going through right now, keep moving forward with hope. Better days are always on the way.</p>
+                    <p>Take care of yourself and your loved ones.</p>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <div class="flex items-center gap-1.5 text-text-muted">
+                      <button type="button" class="inline-flex items-center gap-1 rounded-md bg-surface-subtle border border-border-hairline px-2 py-1 text-on-surface hover:bg-surface-muted transition-colors whitespace-nowrap">
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">image</span>
+                        <span data-design-text-token="label-xs" class="font-label text-label-xs">Insert Media</span>
+                      </button>
+                      <span class="w-px h-4 bg-border-hairline" aria-hidden="true"></span>
+                      <button type="button" aria-label="Clear format" class="hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">format_clear</span></button>
+                      <button type="button" aria-label="Bold" class="font-bold text-body-sm hover:text-on-surface px-0.5">B</button>
+                      <button type="button" aria-label="Underline" class="underline text-body-sm hover:text-on-surface px-0.5">U</button>
+                      <button type="button" aria-label="Emoji" class="hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">sentiment_satisfied</span></button>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <div class="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-surface-card px-2 py-0.5 text-text-muted">
+                        <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check_circle</span>
+                        <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">522/4000</span>
+                        <span class="material-symbols-outlined text-label-xs" aria-hidden="true">keyboard_arrow_down</span>
+                      </div>
+                      <button type="button" aria-label="Delete post" class="h-6 w-6 rounded-md bg-status-alert-bg text-status-alert-text flex items-center justify-center hover:opacity-85">
+                        <span class="material-symbols-outlined text-label-xs" aria-hidden="true">delete</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Threaded Follow-up Posts -->
+                <div class="flex flex-col gap-2.5 pl-6 relative">
+                  <span class="absolute left-2.5 top-0 bottom-6 w-px bg-border-hairline" aria-hidden="true"></span>
+
+                  <!-- Post 2 -->
+                  <div class="relative rounded-lg border border-border-hairline bg-surface-card p-3 flex flex-col gap-2">
+                    <span class="absolute -left-3.5 top-5 w-3.5 h-px bg-border-hairline" aria-hidden="true"></span>
+                    <div contenteditable="true" class="outline-none text-body-sm text-on-surface leading-relaxed">
+                      <p>Take care and keep smiling.</p>
+                      <p>Better days are on the way.</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                      <div class="flex items-center gap-1.5 text-text-muted">
+                        <button type="button" class="inline-flex items-center gap-1 rounded-md bg-surface-subtle border border-border-hairline px-2 py-1 text-on-surface hover:bg-surface-muted transition-colors whitespace-nowrap">
+                          <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">image</span>
+                          <span data-design-text-token="label-xs" class="font-label text-label-xs">Insert Media</span>
+                        </button>
+                        <span class="w-px h-4 bg-border-hairline" aria-hidden="true"></span>
+                        <button type="button" aria-label="Clear format" class="hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">format_clear</span></button>
+                        <button type="button" aria-label="Bold" class="font-bold text-body-sm hover:text-on-surface px-0.5">B</button>
+                        <button type="button" aria-label="Underline" class="underline text-body-sm hover:text-on-surface px-0.5">U</button>
+                        <button type="button" aria-label="Emoji" class="hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">sentiment_satisfied</span></button>
+                      </div>
+
+                      <div class="flex items-center gap-1 shrink-0">
+                        <div class="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-surface-card px-2 py-0.5 text-text-muted">
+                          <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check_circle</span>
+                          <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">522/4000</span>
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">keyboard_arrow_down</span>
+                        </div>
+                        <button type="button" aria-label="Post info" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span></button>
+                        <button type="button" aria-label="Delete post" class="h-6 w-6 rounded-md bg-status-alert-bg text-status-alert-text flex items-center justify-center hover:opacity-85">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Post 3 -->
+                  <div class="relative rounded-lg border border-border-hairline bg-surface-card p-3 flex flex-col gap-2">
+                    <span class="absolute -left-3.5 top-5 w-3.5 h-px bg-border-hairline" aria-hidden="true"></span>
+                    <div contenteditable="true" class="outline-none text-body-sm text-on-surface leading-relaxed">
+                      <p>Wishing you peace, positivity, and a beautiful day ahead.</p>
+                      <p>Hope everything goes well for you.</p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                      <div class="flex items-center gap-1.5 text-text-muted">
+                        <button type="button" class="inline-flex items-center gap-1 rounded-md bg-surface-subtle border border-border-hairline px-2 py-1 text-on-surface hover:bg-surface-muted transition-colors whitespace-nowrap">
+                          <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">image</span>
+                          <span data-design-text-token="label-xs" class="font-label text-label-xs">Insert Media</span>
+                        </button>
+                        <span class="w-px h-4 bg-border-hairline" aria-hidden="true"></span>
+                        <button type="button" aria-label="Clear format" class="hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">format_clear</span></button>
+                        <button type="button" aria-label="Bold" class="font-bold text-body-sm hover:text-on-surface px-0.5">B</button>
+                        <button type="button" aria-label="Underline" class="underline text-body-sm hover:text-on-surface px-0.5">U</button>
+                        <button type="button" aria-label="Emoji" class="hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">sentiment_satisfied</span></button>
+                      </div>
+
+                      <div class="flex items-center gap-1 shrink-0">
+                        <div class="inline-flex items-center gap-1 rounded-full border border-border-hairline bg-surface-card px-2 py-0.5 text-text-muted">
+                          <span class="material-symbols-outlined text-body-md text-status-completed" aria-hidden="true">check_circle</span>
+                          <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">522/4000</span>
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">keyboard_arrow_down</span>
+                        </div>
+                        <button type="button" aria-label="Post info" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-body-md" aria-hidden="true">info</span></button>
+                        <button type="button" aria-label="Delete post" class="h-6 w-6 rounded-md bg-status-alert-bg text-status-alert-text flex items-center justify-center hover:opacity-85">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Settings Accordion Row -->
+                <button type="button" class="w-full rounded-lg bg-surface-subtle/60 border border-border-hairline px-3 py-2 flex items-center justify-between text-on-surface hover:bg-surface-subtle transition-colors">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">settings</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+                  </span>
+                  <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+              </div>
+
+              <!-- Create Post Footer Bar -->
+              <div class="px-4 py-3 border-t border-border-hairline flex flex-wrap items-center gap-2.5 bg-surface-card">
+                <button type="button" class="inline-flex items-center gap-1.5 rounded-md border border-border-hairline bg-surface-card px-2.5 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+                  <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">sell</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Add New tag</span>
+                  <span class="material-symbols-outlined text-label-xs text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+
+                <button type="button" class="inline-flex items-center gap-1.5 rounded-md border border-border-hairline bg-surface-card px-2.5 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+                  <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">autorenew</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Repeat Post Everyday</span>
+                  <span class="material-symbols-outlined text-label-xs text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Post Preview Pane (Right 5 cols) -->
+            <div class="xl:col-span-5 border-t xl:border-t-0 xl:border-l border-border-hairline bg-surface-subtle/35 flex flex-col justify-between">
+              <div class="px-4 pt-4 pb-3 border-b border-border-hairline flex items-center justify-between bg-surface-card/70">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Post Preview</h3>
+                <button type="button" aria-label="Close preview" class="text-text-muted hover:text-on-surface">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <div class="p-4 flex flex-col gap-4 flex-1">
+                <!-- Preview Post 1 -->
+                <div class="flex flex-col gap-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <img src="images/image_4.png" alt="Global Edits" class="h-8 w-8 rounded-full object-cover">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-surface">Global Edits</span>
+                      <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted tabular-nums">1:30 h</span>
+                    </div>
+                  </div>
+
+                  <div class="text-body-sm text-on-surface space-y-2 leading-relaxed">
+                    <p>Wishing you a day filled with peace, positivity, and small moments of happiness. Life doesn&#39;t have to be perfect to feel good—sometimes the little things are enough.</p>
+                    <p>No matter what you&#39;re going through right now, keep moving forward with hope. Better days are always on the way.</p>
+                    <p>Take care of yourself and your loved ones.</p>
+                  </div>
+                </div>
+
+                <!-- Preview Threaded Replies -->
+                <div class="relative flex flex-col gap-4 pt-1">
+                  <span class="absolute left-3.5 top-4 bottom-6 w-px bg-border-hairline" aria-hidden="true"></span>
+
+                  <div class="relative flex items-start gap-2.5">
+                    <img src="images/image_2.png" alt="Global Edits reply" class="h-7 w-7 rounded-full object-cover shrink-0 z-10 ring-2 ring-surface">
+                    <div class="text-body-sm text-on-surface leading-relaxed">
+                      <p>Take care and keep smiling.</p>
+                      <p>Better days are on the way.</p>
+                    </div>
+                  </div>
+
+                  <div class="relative flex items-start gap-2.5">
+                    <img src="images/image_2.png" alt="Global Edits reply 2" class="h-7 w-7 rounded-full object-cover shrink-0 z-10 ring-2 ring-surface">
+                    <div class="text-body-sm text-on-surface leading-relaxed">
+                      <p>Wishing you peace, positivity, and a beautiful day ahead.</p>
+                      <p>Hope everything goes well for you.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Post Preview Footer Bar -->
+              <div class="px-4 py-3 border-t border-border-hairline flex flex-wrap items-center justify-between gap-2 bg-surface-card">
+                <button type="button" class="inline-flex items-center gap-1.5 rounded-md border border-border-hairline bg-surface-card px-2 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+                  <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">calendar_today</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums whitespace-nowrap">01-05-2026  6:00 PM</span>
+                  <span class="material-symbols-outlined text-label-xs text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+                </button>
+
+                <div class="flex items-center gap-1.5">
+                  <button type="button" class="rounded-md border border-border-hairline bg-surface-subtle px-2.5 py-1.5 text-on-surface hover:bg-surface-muted transition-colors">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Save Draft</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-1 rounded-md bg-brand-orange px-3 py-1.5 text-on-primary shadow-sm hover:opacity-95 transition-opacity">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap">Schedule</span>
+                    <span class="material-symbols-outlined text-label-xs" aria-hidden="true">keyboard_arrow_down</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.schedule-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-surface-card', 'shadow-sm');
+            t.classList.add('bg-surface-subtle/80');
+          });
+          tab.classList.remove('bg-surface-subtle/80');
+          tab.classList.add('bg-surface-card', 'shadow-sm');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

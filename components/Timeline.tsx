@@ -91,7 +91,10 @@ export default function Timeline({
   const addTrack = useSceneStore((s) => s.addTrack);
   const reorderTracks = useSceneStore((s) => s.reorderTracks);
   const [showExportDialog, setShowExportDialog] = useState(false);
-  const [lanesOpen, setLanesOpen] = useState(false);
+  // Keep the editing surface visible like the reference timeline: layers,
+  // music, and sound effects are part of the workspace rather than hidden
+  // behind a secondary click.
+  const [lanesOpen, setLanesOpen] = useState(true);
   // The scrubber's measured width, which decides the ruler's label step.
   const [axisW, setAxisW] = useState(0);
 
@@ -252,6 +255,27 @@ export default function Timeline({
             onReorder={reorderTracks}
           />
         ))}
+
+        <div className="tl-audio-lane">
+          <div className="tl-lane-label">
+            <span className="tl-audio-icon">♪</span>
+            <b>Music</b>
+          </div>
+          <div className="tl-audio-track">
+            <button className="tl-audio-add" type="button">+ Add music</button>
+          </div>
+        </div>
+
+        <div className="tl-audio-lane">
+          <div className="tl-lane-label">
+            <span className="tl-audio-icon">⌁</span>
+            <b>Sound effects</b>
+          </div>
+          <div className="tl-audio-track tl-audio-track-muted">
+            <button className="tl-audio-add" type="button">Sound effects <span>Off</span></button>
+            <div className="tl-waveform" aria-hidden="true" />
+          </div>
+        </div>
 
         {/* one playhead across every lane, in the shared axis space */}
         <div className="tl-lanes-playhead" style={{ left: `calc(var(--tl-axis-left) + var(--tl-axis-w) * ${progress / 100})` }} />

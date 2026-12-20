@@ -1,0 +1,901 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT — Marketing Performance Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF5719',
+        'brand-orange-soft': '#FF8B66',
+        'brand-orange-tint': '#FFEDE8',
+        'primary': '#141414',
+        'on-primary': '#FFFFFF',
+        'surface': '#F2F2F0',
+        'on-surface': '#141414',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#E6E6E4',
+        'surface-subtle': '#EAEAE8',
+        'dark-panel': '#141414',
+        'dark-card': '#1F1F1F',
+        'dark-elevated': '#262626',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#A3A3A3',
+        'text-muted': '#666666',
+        'text-subtle': '#6E6E6E',
+        'border-hairline': '#E8E8E6',
+        'status-positive-bg': '#D8F3DC',
+        'status-positive-text': '#2D6A4F',
+        'status-alert-bg': '#FFE5D9',
+        'status-alert-text': '#C92A2A',
+        'status-scheduled': '#3B82F6',
+        'status-completed': '#10B981',
+        'status-upcoming': '#9CA3AF',
+        'danger': '#CA3939',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'metric': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .funnel-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(20, 20, 20, 0.045),
+        rgba(20, 20, 20, 0.045) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+    }
+    .purple-bar-stripes {
+      background-color: #7C3AED;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.28) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+    }
+  </style>
+<style id="scout-dock-consistency">
+nav[aria-label="Workspace navigation"] { box-sizing: border-box !important; }
+nav[aria-label="Workspace navigation"] > div { box-sizing: border-box !important; }
+html, body { scrollbar-width: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+body { min-height: 100vh !important; }
+body > div:first-of-type { min-height: 100vh !important; }
+@media (min-width: 900px) and (max-width: 1099px) {
+  body > div:first-of-type { zoom: .82; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1100px) and (max-width: 1599px) {
+  body > div:first-of-type { zoom: .90; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1600px) {
+  body > div:first-of-type { zoom: 1; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 769px) {
+  body > div:first-of-type > section:has(h1 svg) { min-height: 52px !important; height: 52px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 { font-size: 30px !important; line-height: 32px !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 svg { width: 26px !important; height: 26px !important; }
+  body > div:first-of-type > section:has(h1 svg) > div { transform: scale(.80); transform-origin: left center; }
+  body > div:first-of-type > section:has(h1 svg) > div:last-child { transform-origin: right center; }
+}
+@media (min-width: 769px) {
+  nav[aria-label="Workspace navigation"]:not(.fixed) { width: 46px !important; min-width: 46px !important; align-self: flex-start !important; padding-top: 40px !important; position: fixed !important; left: 24px !important; top: 190px !important; z-index: 30 !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) ~ main { margin-left: 70px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) > div { width: 46px !important; min-width: 46px !important; padding: 4px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) a,
+  nav[aria-label="Workspace navigation"]:not(.fixed) button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+@media (max-width: 768px) {
+  nav[aria-label="Workspace navigation"].fixed { left: 12px !important; right: 12px !important; bottom: 12px !important; height: 48px !important; }
+  nav[aria-label="Workspace navigation"].fixed > div { height: 48px !important; min-height: 48px !important; padding: 6px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"].fixed a,
+  nav[aria-label="Workspace navigation"].fixed button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+</style><style id="scout-ai-dock-match">@media (min-width: 769px){nav[aria-label="Workspace navigation"]:not(.fixed){margin-top:-14px!important;}}nav[aria-label="Workspace navigation"] a[aria-current="page"]{background-color:#ff5719!important;color:#fff!important;}</style><style id="scout-page-transitions">
+body { --scout-transition: 180ms; }
+body > div:first-of-type { animation: scout-screen-in 360ms cubic-bezier(.2,0,0,1) both; }
+body::after { content:""; position:fixed; z-index:9999; inset:0 0 auto; height:3px; background:#ff5719; transform:scaleX(0); transform-origin:left; opacity:0; pointer-events:none; }
+body.scout-leaving::after { opacity:1; animation: scout-route-progress 180ms cubic-bezier(.2,0,0,1) forwards; }
+body.scout-leaving > div:first-of-type { animation: scout-screen-out 180ms cubic-bezier(.4,0,1,1) both; }
+body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translateX(-5px); opacity:.82; transition: transform 180ms ease, opacity 180ms ease; }
+@keyframes scout-screen-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes scout-screen-out { from { opacity:1; transform:none; } to { opacity:.72; transform:translateY(-4px); } }
+@keyframes scout-route-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { body > div:first-of-type, body.scout-leaving > div:first-of-type { animation:none; } body::after { display:none; } }
+</style></head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-brand-orange selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-5 relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation & Live Schedule Header (Shared Shell) -->
+    <header class="flex items-center justify-between gap-4 z-30">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Scout BI Home" class="h-11 w-11 shrink-0 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="3" fill="#FF5719"></circle>
+        </svg>
+      </button>
+
+      <!-- Center Obsidian Cadence Pill Bar -->
+      <div class="flex-1 max-w-[1060px] h-14 rounded-full bg-dark-panel text-on-dark px-2.5 flex items-center gap-3 shadow-lg">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-dark pl-2.5 pr-1 whitespace-nowrap">Your Schedule</span>
+
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-dark-elevated px-3.5 py-2 text-on-dark transition-colors duration-state-change ease-state-change hover:bg-dark-card shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">28 Mar</span>
+        </button>
+
+        <div class="flex-1 h-10 rounded-full bg-brand-orange relative flex items-center px-1.5 gap-2">
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_1.png" alt="Luna Vale" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_2.png" alt="Kairo West" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 mr-4 whitespace-nowrap">1 pm</span>
+
+          <div class="relative flex items-center shrink-0">
+            <div class="absolute -top-6 left-4 flex flex-col items-center pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-dark-panel text-on-dark px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">2:20 pm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-dark-panel -mt-0.5"></span>
+            </div>
+            <div class="h-8 rounded-full bg-surface-card text-on-surface pl-1 pr-3.5 flex items-center gap-2 shadow-sm">
+              <img src="images/image_3.png" alt="Jax Mercer" class="h-6 w-6 rounded-full object-cover">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">Proposal Review</span>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 whitespace-nowrap">3:00 pm</span>
+        </div>
+
+        <button type="button" aria-label="Next outreach slot" class="h-10 w-10 shrink-0 rounded-full bg-dark-elevated text-on-dark flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-card">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Right Global Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-3 h-2 w-2 rounded-full bg-brand-orange ring-2 ring-surface-card"></span>
+        </button>
+
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Agent operator profile" class="h-11 w-11 overflow-hidden rounded-full bg-surface-card ring-2 ring-surface-card shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <img src="images/image_4.png" alt="Lead Conversion Agent" class="h-full w-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Title & "+ New" CTA Row -->
+    <section class="flex flex-wrap items-center gap-6 pt-1 pb-0.5">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </button>
+
+      <h1 class="flex items-center font-display text-display-lg text-on-surface tracking-tight select-none">
+        <span data-design-text-token="display-lg">SC</span>
+        <svg class="w-10 h-10 mx-0.5 inline-block" viewBox="0 0 40 40" fill="none" aria-label="O">
+          <circle cx="20" cy="20" r="16.5" stroke="#FF5719" stroke-width="3.5" fill="#FFFFFF"></circle>
+          <circle cx="20" cy="20" r="10.5" stroke="#FF5719" stroke-width="3"></circle>
+          <circle cx="20" cy="20" r="4.5" fill="#FF5719"></circle>
+          <path d="M20 20L32 8" stroke="#141414" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span data-design-text-token="display-lg">UT</span>
+      </h1>
+
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-dark-elevated text-on-dark" aria-hidden="true">
+          <span class="material-symbols-outlined text-title-md">add</span>
+        </span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">New</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_down</span>
+      </button>
+    </section>
+
+    <!-- Main Workspace: Left Vertical Icon Rail + Analytics Content -->
+    <div class="relative flex gap-6 flex-1 min-h-0">
+
+      <!-- Compact Left Vertical Floating Pill Dock -->
+      <nav aria-label="Workspace navigation" class="flex flex-col items-center pt-10 shrink-0">
+        <div class="rounded-full bg-surface-card border border-border-hairline p-1 shadow-md flex flex-col items-center gap-1">
+          <a href="/scout-ui/scout_bi_dashboard/code.html" title="BI Dashboard" aria-label="BI Dashboard" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="/scout-ui/scout_home/code.html" title="Scout Home" aria-label="Scout Home" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          </a>
+          <a href="/scout-ui/scout_ai_chat_results/code.html" title="AI Chat &amp; Results" aria-label="AI Chat &amp; Results" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="/scout-ui/scout_conversions/code.html" title="Conversations" aria-label="Conversations" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+          </a>
+          <a href="/scout-ui/scout_outreach_post_schedule/code.html" title="Outreach &amp; Post Schedule" aria-label="Outreach &amp; Post Schedule" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_calendar</span>
+          </a>
+          <a href="/scout-ui/scout_content_campaign_calendar/code.html" title="Content &amp; Campaign Calendar" aria-label="Content &amp; Campaign Calendar" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          </a>
+          <a href="/scout-ui/scout_creator_search/code.html" title="Creator Search" aria-label="Creator Search" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+          </a>
+          <a href="/scout-ui/scout_global_scouting_reports/code.html" title="Global Scouting &amp; Reports" aria-label="Global Scouting &amp; Reports" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          </a>
+          <a href="code.html" title="Marketing Performance Analytics" aria-label="Marketing Performance Analytics" aria-current="page" class="relative h-8 w-8 rounded-full bg-brand-orange text-on-primary flex items-center justify-center shadow-sm transition-opacity duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+            <span class="absolute -left-2 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+          </a>
+          <span class="w-5 h-px bg-border-hairline my-0.5" aria-hidden="true"></span>
+          <a href="/scout-ui/scout_settings/code.html" title="Agent Settings" aria-label="Agent Settings" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Main Analytics Content -->
+      <main class="flex-1 min-w-0 flex flex-col gap-4">
+
+        <!-- Marketing Performance Subheader & Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mr-1">Marketing Performance</h2>
+
+            <div class="flex flex-wrap items-center gap-2" id="analytics-tabs">
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="analytics-tab rounded-full bg-surface-card px-4 py-1.5 text-on-surface shadow-sm transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="analytics-tab rounded-full bg-surface-subtle border border-border-hairline px-4 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Campaigns</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="analytics-tab rounded-full bg-surface-subtle border border-border-hairline px-4 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Conversion</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="analytics-tab rounded-full bg-surface-subtle border border-border-hairline px-4 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Channels</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="analytics-tab rounded-full bg-surface-subtle border border-border-hairline px-4 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">ROAS</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" class="inline-flex items-center gap-2 rounded-full bg-surface-subtle border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Last 30 days</span>
+              <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Filter</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Export</span>
+              <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 KPI Cards Row -->
+        <section aria-label="Key Performance Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- KPI 1: Total Spend -->
+          <div class="rounded-lg bg-surface-card p-4 shadow-sm flex flex-col gap-2">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Total Spend</span>
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface font-semibold">$128,400</span>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-xs" class="inline-flex items-center gap-1 rounded-sm bg-status-positive-bg px-1.5 py-0.5 font-label text-label-xs text-status-positive-text">▲ 14.6%</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">vs prev. period</span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Conversions -->
+          <div class="rounded-lg bg-surface-card p-4 shadow-sm flex flex-col gap-2">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Conversions</span>
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface font-semibold">9,842</span>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-xs" class="inline-flex items-center gap-1 rounded-sm bg-status-positive-bg px-1.5 py-0.5 font-label text-label-xs text-status-positive-text">▲ 8.3%</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">vs prev. period</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Avg. Cost per Acquisition -->
+          <div class="rounded-lg bg-surface-card p-4 shadow-sm flex flex-col gap-2">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">Avg. Cost per Acquisition</span>
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface font-semibold">$13.05</span>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-xs" class="inline-flex items-center gap-1 rounded-sm bg-status-positive-bg px-1.5 py-0.5 font-label text-label-xs text-status-positive-text">▼ 5.8%</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">vs prev. period</span>
+            </div>
+          </div>
+
+          <!-- KPI 4: CPC -->
+          <div class="rounded-lg bg-surface-card p-4 shadow-sm flex flex-col gap-2">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">CPC</span>
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface font-semibold">$8.205</span>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-xs" class="inline-flex items-center gap-1 rounded-sm bg-status-alert-bg px-1.5 py-0.5 font-label text-label-xs text-status-alert-text">▼ 4.2%</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">vs prev. period</span>
+            </div>
+          </div>
+
+          <!-- KPI 5: ROAS -->
+          <div class="rounded-lg bg-surface-card p-4 shadow-sm flex flex-col gap-2">
+            <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">ROAS</span>
+            <span data-design-text-token="metric-lg" class="font-metric text-metric-lg tabular-nums text-on-surface font-semibold">4.27x</span>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-xs" class="inline-flex items-center gap-1 rounded-sm bg-status-positive-bg px-1.5 py-0.5 font-label text-label-xs text-status-positive-text">▲ 11.2%</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-text-muted">vs prev. period</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Middle 3-Chart Row -->
+        <section aria-label="Funnel, Traffic, and Spend Charts" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+          <!-- Chart 1: Funnel Conversion Breakdown -->
+          <div class="lg:col-span-5 rounded-lg bg-surface-card p-4 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Funnel Conversion Breakdown</h3>
+              <div class="flex items-center gap-2 text-text-muted">
+                <button type="button" aria-label="Compare funnel" class="hover:text-on-surface transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_chart</span>
+                </button>
+                <button type="button" aria-label="Expand funnel" class="hover:text-on-surface transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-4 gap-2.5 items-end pt-1">
+              <!-- Step 1: Impressions -->
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="w-full h-36 rounded-sm bg-brand-orange-tint flex flex-col justify-end items-center pb-2.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">185,256</span>
+                </div>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Impressions</span>
+              </div>
+
+              <!-- Step 2: Clicks -->
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="w-full h-36 rounded-sm funnel-stripes relative flex flex-col justify-end">
+                  <div class="w-full h-[78%] rounded-sm bg-brand-orange relative flex flex-col justify-end items-center pb-2.5">
+                    <span data-design-text-token="label-xs" class="absolute -top-3 rounded-full bg-surface-card px-2 py-0.5 font-label text-label-xs text-status-alert-text shadow-sm whitespace-nowrap">▼ 16.9%</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary tabular-nums">112,125</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Clicks</span>
+              </div>
+
+              <!-- Step 3: View -->
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="w-full h-36 rounded-sm funnel-stripes relative flex flex-col justify-end">
+                  <div class="w-full h-[58%] rounded-sm bg-brand-orange relative flex flex-col justify-end items-center pb-2.5">
+                    <span data-design-text-token="label-xs" class="absolute -top-3 rounded-full bg-surface-card px-2 py-0.5 font-label text-label-xs text-status-alert-text shadow-sm whitespace-nowrap">▼ 23.4%</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary tabular-nums">85,256</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">View</span>
+              </div>
+
+              <!-- Step 4: Signup -->
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="w-full h-36 rounded-sm funnel-stripes relative flex flex-col justify-end">
+                  <div class="w-full h-[28%] rounded-sm bg-brand-orange relative flex flex-col justify-end items-center pb-2">
+                    <span data-design-text-token="label-xs" class="absolute -top-3 rounded-full bg-surface-card px-2 py-0.5 font-label text-label-xs text-status-alert-text shadow-sm whitespace-nowrap">▼ 59.8%</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-primary tabular-nums">41,527</span>
+                  </div>
+                </div>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Signup</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 2: Traffic Trend -->
+          <div class="lg:col-span-3 rounded-lg bg-surface-card p-4 shadow-sm flex flex-col justify-between gap-2">
+            <div class="flex flex-col gap-2">
+              <header class="flex items-center justify-between">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Traffic Trend</h3>
+                <div class="flex items-center gap-2 text-text-muted">
+                  <button type="button" aria-label="Compare traffic" class="hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_chart</span>
+                  </button>
+                  <button type="button" aria-label="Expand traffic" class="hover:text-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Paid & Organic Legend -->
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="h-3.5 w-3.5 rounded-sm bg-status-scheduled text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-label-xs" aria-hidden="true">check</span>
+                  </span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Paid</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="h-3.5 w-3.5 rounded-sm text-on-primary flex items-center justify-center" style="background-color: #7C3AED;">
+                    <span class="material-symbols-outlined text-label-xs" aria-hidden="true">check</span>
+                  </span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Organic</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Stepped Area Chart SVG -->
+            <div class="flex flex-col gap-1">
+              <svg class="w-full h-28" viewBox="0 0 280 110" preserveAspectRatio="none" aria-label="Traffic trend stepped area chart">
+                <defs>
+                  <linearGradient id="paidGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"></stop>
+                    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.02"></stop>
+                  </linearGradient>
+                  <linearGradient id="orgGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.18"></stop>
+                    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.02"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Paid stepped area & line -->
+                <path d="M0 32 H30 V22 H55 V16 H80 V38 H108 V48 H135 V62 H168 V45 H198 V40 H218 V20 H250 V34 H280 V105 H0 Z" fill="url(#paidGrad)"></path>
+                <path d="M0 32 H30 V22 H55 V16 H80 V38 H108 V48 H135 V62 H168 V45 H198 V40 H218 V20 H250 V34 H280" fill="none" stroke="#3B82F6" stroke-width="1.8"></path>
+                <!-- Organic stepped area & line -->
+                <path d="M0 78 H42 V68 H68 V60 H92 V74 H122 V66 H152 V54 H185 V60 H205 V74 H232 V70 H256 V84 H280 V105 H0 Z" fill="url(#orgGrad)"></path>
+                <path d="M0 78 H42 V68 H68 V60 H92 V74 H122 V66 H152 V54 H185 V60 H205 V74 H232 V70 H256 V84 H280" fill="none" stroke="#7C3AED" stroke-width="1.8"></path>
+              </svg>
+              <div class="flex items-center justify-between text-text-subtle pt-1 border-t border-border-hairline">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs">1 Dec</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs">15 Dec</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs">31 Dec</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 3: Spend by Channel -->
+          <div class="lg:col-span-4 rounded-lg bg-surface-card p-4 shadow-sm flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Spend by Channel</h3>
+              <div class="flex items-center gap-2 text-text-muted">
+                <button type="button" aria-label="Compare spend" class="hover:text-on-surface transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_chart</span>
+                </button>
+                <button type="button" aria-label="Expand spend" class="hover:text-on-surface transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-2.5 pt-1">
+              <!-- Meta -->
+              <div class="flex items-center gap-3">
+                <span class="w-5 flex justify-center text-status-scheduled">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c0-3 2-5 4.5-5S12 10 12 12s1 5 3.5 5S20 15 20 12s-2-5-4.5-5S12 10 12 12s-1 5-3.5 5S4 15 4 12z"></path></svg>
+                </span>
+                <div class="flex-1 h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full w-[46%] rounded-sm" style="background-color: #DDD6FE;"></div>
+                </div>
+              </div>
+
+              <!-- Google Ads -->
+              <div class="flex items-center gap-3">
+                <span class="w-5 flex justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 18L11 6l3 5-7 12-3-5z" fill="#FBBF24"></path><path d="M11 6l3-1 6 11-3 2-6-12z" fill="#3B82F6"></path><circle cx="6.5" cy="17.5" r="2.5" fill="#10B981"></circle></svg>
+                </span>
+                <div class="flex-1 h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full w-[56%] rounded-sm" style="background-color: #DDD6FE;"></div>
+                </div>
+              </div>
+
+              <!-- TikTok (Highlighted Striped Bar + +24.3%) -->
+              <div class="flex items-center gap-3 relative">
+                <span class="w-5 flex justify-center text-on-surface">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3h-2.8v11.4a2.6 2.6 0 1 1-1.9-2.5V9a5.4 5.4 0 1 0 4.7 5.4V8.5a6.5 6.5 0 0 0 3.5 1.1V6.8A3.8 3.8 0 0 1 16.5 3z"></path></svg>
+                </span>
+                <div class="flex-1 h-3 rounded-sm bg-surface-subtle relative">
+                  <div class="h-full w-[86%] rounded-sm purple-bar-stripes"></div>
+                  <span data-design-text-token="label-xs" class="absolute -top-6 right-8 rounded-full bg-dark-panel px-2 py-0.5 font-label text-label-xs text-on-dark shadow-sm">+24.3%</span>
+                </div>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="flex items-center gap-3">
+                <span class="w-5 flex justify-center">
+                  <span class="h-4 w-4 rounded-sm bg-status-scheduled text-on-primary flex items-center justify-center font-label text-label-xs font-bold">in</span>
+                </span>
+                <div class="flex-1 h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full w-[66%] rounded-sm" style="background-color: #DDD6FE;"></div>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="flex items-center gap-3">
+                <span class="w-5 flex justify-center text-text-muted">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+                </span>
+                <div class="flex-1 h-3 rounded-sm bg-surface-subtle overflow-hidden">
+                  <div class="h-full w-[30%] rounded-sm" style="background-color: #DDD6FE;"></div>
+                </div>
+              </div>
+
+              <!-- X-Axis Ticks -->
+              <div class="flex items-center justify-between pl-8 text-text-subtle pt-1 border-t border-border-hairline">
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">0</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">100</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">200</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">300</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">400</span>
+                <span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">500</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Campaign Insights Table + Channel Goal Tracking -->
+        <section aria-label="Campaign Insights and Channel Goal Tracking" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+          <!-- Left: Campaign Insights Table -->
+          <div class="lg:col-span-8 rounded-lg bg-surface-card p-5 shadow-sm flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Campaign Insights</h3>
+              <button type="button" aria-label="Expand campaign insights" class="text-text-muted hover:text-on-surface transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </button>
+            </header>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border-hairline text-text-muted">
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">Campaign ↕</th>
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">Channel ↕</th>
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">Spend ↕</th>
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">Conv. ↕</th>
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">CAC ↕</th>
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">ROAS ↕</th>
+                    <th data-design-text-token="label-xs" class="py-2 font-label text-label-xs font-medium">Performance ↕</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-hairline">
+                  <!-- Row 1: Retargeting Q1 -->
+                  <tr>
+                    <td class="py-2.5 pr-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">chevron_right</span>
+                        <span data-design-text-token="body-sm" class="text-body-sm text-on-surface font-medium">Retargeting Q1</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 pr-2">
+                      <span class="inline-flex items-center gap-1.5 rounded-sm border border-border-hairline bg-surface-card px-2 py-1">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none"><path d="M4 18L11 6l3 5-7 12-3-5z" fill="#FBBF24"></path><path d="M11 6l3-1 6 11-3 2-6-12z" fill="#3B82F6"></path><circle cx="6.5" cy="17.5" r="2.5" fill="#10B981"></circle></svg>
+                        <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Google Ads</span>
+                      </span>
+                    </td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$12,460</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">1,280</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$9.72</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">5.1x</td>
+                    <td class="py-2.5">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-16 h-5" viewBox="0 0 64 20" aria-label="Positive trend bars">
+                          <rect x="0" y="10" width="2" height="10" fill="#10B981"></rect><rect x="4" y="8" width="2" height="12" fill="#10B981"></rect><rect x="8" y="12" width="2" height="8" fill="#10B981"></rect><rect x="12" y="6" width="2" height="14" fill="#10B981"></rect><rect x="16" y="4" width="2" height="16" fill="#10B981"></rect><rect x="20" y="9" width="2" height="11" fill="#10B981"></rect><rect x="24" y="7" width="2" height="13" fill="#10B981"></rect><rect x="28" y="3" width="2" height="17" fill="#10B981"></rect><rect x="32" y="5" width="2" height="15" fill="#10B981"></rect><rect x="36" y="2" width="2" height="18" fill="#10B981"></rect><rect x="40" y="6" width="2" height="14" fill="#10B981"></rect><rect x="44" y="4" width="2" height="16" fill="#10B981"></rect><rect x="48" y="8" width="2" height="12" fill="#10B981"></rect><rect x="52" y="5" width="2" height="15" fill="#10B981"></rect><rect x="56" y="7" width="2" height="13" fill="#10B981"></rect>
+                        </svg>
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">add_chart</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2: Summer Launch (Expanded) -->
+                  <tr class="border-b-0">
+                    <td class="py-2.5 pr-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
+                        <span data-design-text-token="body-sm" class="text-body-sm text-on-surface font-medium">Summer Launch</span>
+                        <span class="material-symbols-outlined text-body-md text-brand-orange" aria-hidden="true">wb_sunny</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 pr-2">
+                      <span class="inline-flex items-center gap-1.5 rounded-sm border border-border-hairline bg-surface-card px-2 py-1">
+                        <svg class="w-3.5 h-3.5 text-status-scheduled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12c0-3 2-5 4.5-5S12 10 12 12s1 5 3.5 5S20 15 20 12s-2-5-4.5-5S12 10 12 12s-1 5-3.5 5S4 15 4 12z"></path></svg>
+                        <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Meta Ads</span>
+                      </span>
+                    </td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$8,960</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">420</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$21.34</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">2.9x</td>
+                    <td class="py-2.5">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-16 h-5" viewBox="0 0 64 20" aria-label="Declining trend bars">
+                          <rect x="0" y="3" width="2" height="17" fill="#FF5719"></rect><rect x="4" y="5" width="2" height="15" fill="#FF5719"></rect><rect x="8" y="4" width="2" height="16" fill="#FF5719"></rect><rect x="12" y="7" width="2" height="13" fill="#FF5719"></rect><rect x="16" y="6" width="2" height="14" fill="#FF5719"></rect><rect x="20" y="9" width="2" height="11" fill="#FF5719"></rect><rect x="24" y="10" width="2" height="10" fill="#FF5719"></rect><rect x="28" y="12" width="2" height="8" fill="#FF5719"></rect><rect x="32" y="11" width="2" height="9" fill="#FF5719"></rect><rect x="36" y="14" width="2" height="6" fill="#FF5719"></rect><rect x="40" y="13" width="2" height="7" fill="#FF5719"></rect><rect x="44" y="15" width="2" height="5" fill="#FF5719"></rect><rect x="48" y="14" width="2" height="6" fill="#FF5719"></rect><rect x="52" y="16" width="2" height="4" fill="#FF5719"></rect><rect x="56" y="15" width="2" height="5" fill="#FF5719"></rect>
+                        </svg>
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">add_chart</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Expanded Insight Callout Row -->
+                  <tr>
+                    <td colspan="7" class="pb-3 pt-0.5">
+                      <div class="rounded-sm bg-surface-subtle border border-border-hairline px-3 py-2 flex items-center gap-2.5">
+                        <span class="h-5 w-5 rounded-sm bg-status-scheduled text-on-primary flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">lightbulb</span>
+                        </span>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-on-surface">
+                          <span class="font-medium text-status-scheduled">Insight:</span> Performance drop caused by increased competition and higher CPM.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3: UGC Creator Push -->
+                  <tr>
+                    <td class="py-2.5 pr-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">chevron_right</span>
+                        <span data-design-text-token="body-sm" class="text-body-sm text-on-surface font-medium">UGC Creator Push</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 pr-2">
+                      <span class="inline-flex items-center gap-1.5 rounded-sm border border-border-hairline bg-surface-card px-2 py-1">
+                        <svg class="w-3.5 h-3.5 text-on-surface" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3h-2.8v11.4a2.6 2.6 0 1 1-1.9-2.5V9a5.4 5.4 0 1 0 4.7 5.4V8.5a6.5 6.5 0 0 0 3.5 1.1V6.8A3.8 3.8 0 0 1 16.5 3z"></path></svg>
+                        <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">TikTok</span>
+                      </span>
+                    </td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$6,540</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">285</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$23.36</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">3.4x</td>
+                    <td class="py-2.5">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-16 h-5" viewBox="0 0 64 20" aria-label="Steady trend bars">
+                          <rect x="0" y="9" width="2" height="11" fill="#10B981"></rect><rect x="4" y="10" width="2" height="10" fill="#10B981"></rect><rect x="8" y="8" width="2" height="12" fill="#10B981"></rect><rect x="12" y="11" width="2" height="9" fill="#10B981"></rect><rect x="16" y="7" width="2" height="13" fill="#10B981"></rect><rect x="20" y="6" width="2" height="14" fill="#10B981"></rect><rect x="24" y="8" width="2" height="12" fill="#10B981"></rect><rect x="28" y="5" width="2" height="15" fill="#10B981"></rect><rect x="32" y="9" width="2" height="11" fill="#10B981"></rect><rect x="36" y="7" width="2" height="13" fill="#10B981"></rect><rect x="40" y="4" width="2" height="16" fill="#10B981"></rect><rect x="44" y="6" width="2" height="14" fill="#10B981"></rect><rect x="48" y="8" width="2" height="12" fill="#10B981"></rect><rect x="52" y="5" width="2" height="15" fill="#10B981"></rect><rect x="56" y="7" width="2" height="13" fill="#10B981"></rect>
+                        </svg>
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">add_chart</span>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4: Promo Newsletter -->
+                  <tr>
+                    <td class="py-2.5 pr-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">chevron_right</span>
+                        <span data-design-text-token="body-sm" class="text-body-sm text-on-surface font-medium">Promo Newsletter</span>
+                      </div>
+                    </td>
+                    <td class="py-2.5 pr-2">
+                      <span class="inline-flex items-center gap-1.5 rounded-sm border border-border-hairline bg-surface-card px-2 py-1">
+                        <span class="material-symbols-outlined text-label-xs text-text-muted" aria-hidden="true">mail</span>
+                        <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Email</span>
+                      </span>
+                    </td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$1,120</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">742</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">$1.50</td>
+                    <td data-design-text-token="body-sm" class="py-2.5 pr-2 text-body-sm tabular-nums text-on-surface">7.8x</td>
+                    <td class="py-2.5">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-16 h-5" viewBox="0 0 64 20" aria-label="High positive trend bars">
+                          <rect x="0" y="7" width="2" height="13" fill="#10B981"></rect><rect x="4" y="6" width="2" height="14" fill="#10B981"></rect><rect x="8" y="8" width="2" height="12" fill="#10B981"></rect><rect x="12" y="5" width="2" height="15" fill="#10B981"></rect><rect x="16" y="4" width="2" height="16" fill="#10B981"></rect><rect x="20" y="6" width="2" height="14" fill="#10B981"></rect><rect x="24" y="3" width="2" height="17" fill="#10B981"></rect><rect x="28" y="5" width="2" height="15" fill="#10B981"></rect><rect x="32" y="4" width="2" height="16" fill="#10B981"></rect><rect x="36" y="2" width="2" height="18" fill="#10B981"></rect><rect x="40" y="5" width="2" height="15" fill="#10B981"></rect><rect x="44" y="3" width="2" height="17" fill="#10B981"></rect><rect x="48" y="4" width="2" height="16" fill="#10B981"></rect><rect x="52" y="2" width="2" height="18" fill="#10B981"></rect><rect x="56" y="4" width="2" height="16" fill="#10B981"></rect>
+                        </svg>
+                        <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">add_chart</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Channel Goal Tracking -->
+          <div class="lg:col-span-4 rounded-lg bg-surface-card p-5 shadow-sm flex flex-col justify-between gap-4">
+            <header class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Channel Goal Tracking</h3>
+              <button type="button" aria-label="Expand goal tracking" class="text-text-muted hover:text-on-surface transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+              </button>
+            </header>
+
+            <!-- 3 Folder-Style Goal Status Cards -->
+            <div class="grid grid-cols-3 gap-3">
+              <!-- On Track 42% -->
+              <div class="relative min-h-[104px] flex flex-col justify-end p-3.5">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="folderGreenGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#D1FAE5"></stop>
+                      <stop offset="100%" stop-color="#A7F3D0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Back folder flap & tab -->
+                  <path d="M 0 14 A 10 10 0 0 1 10 4 L 38 4 C 44 4 46 12 52 12 L 110 12 A 10 10 0 0 1 120 22 L 120 90 A 10 10 0 0 1 110 100 L 10 100 A 10 10 0 0 1 0 90 Z" fill="#A7F3D0" stroke="#6EE7B7" stroke-width="1"></path>
+                  <!-- Tucked white paper sheet -->
+                  <rect x="6" y="16" width="108" height="72" rx="7" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1"></rect>
+                  <!-- Front folder pocket -->
+                  <rect x="0" y="24" width="120" height="76" rx="11" fill="url(#folderGreenGrad)" stroke="#6EE7B7" stroke-width="1"></rect>
+                </svg>
+                <div class="relative z-10 flex flex-col gap-0.5 pt-5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-status-positive-text">On Track</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-status-positive-text tabular-nums">42%</span>
+                </div>
+              </div>
+
+              <!-- At Risk 34% -->
+              <div class="relative min-h-[104px] flex flex-col justify-end p-3.5">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="folderBlueGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#E0F2FE"></stop>
+                      <stop offset="100%" stop-color="#BAE6FD"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Back folder flap & tab -->
+                  <path d="M 0 14 A 10 10 0 0 1 10 4 L 38 4 C 44 4 46 12 52 12 L 110 12 A 10 10 0 0 1 120 22 L 120 90 A 10 10 0 0 1 110 100 L 10 100 A 10 10 0 0 1 0 90 Z" fill="#BAE6FD" stroke="#7DD3FC" stroke-width="1"></path>
+                  <!-- Tucked white paper sheet -->
+                  <rect x="6" y="16" width="108" height="72" rx="7" fill="#FFFFFF" stroke="#E0F2FE" stroke-width="1"></rect>
+                  <!-- Front folder pocket -->
+                  <rect x="0" y="24" width="120" height="76" rx="11" fill="url(#folderBlueGrad)" stroke="#7DD3FC" stroke-width="1"></rect>
+                </svg>
+                <div class="relative z-10 flex flex-col gap-0.5 pt-5">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs" style="color: #0369A1;">At Risk</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md tabular-nums" style="color: #0369A1;">34%</span>
+                </div>
+              </div>
+
+              <!-- Off Track 24% -->
+              <div class="relative min-h-[104px] flex flex-col justify-end p-3.5">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 120 100" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="folderOrangeGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FF6B35"></stop>
+                      <stop offset="100%" stop-color="#FF5719"></stop>
+                    </linearGradient>
+                  </defs>
+                  <!-- Back folder flap & tab -->
+                  <path d="M 0 14 A 10 10 0 0 1 10 4 L 38 4 C 44 4 46 12 52 12 L 110 12 A 10 10 0 0 1 120 22 L 120 90 A 10 10 0 0 1 110 100 L 10 100 A 10 10 0 0 1 0 90 Z" fill="#EA4B12" stroke="#EA4B12" stroke-width="1"></path>
+                  <!-- Tucked white paper sheet -->
+                  <rect x="6" y="16" width="108" height="72" rx="7" fill="#FFFFFF" stroke="#FFEDE8" stroke-width="1"></rect>
+                  <!-- Front folder pocket -->
+                  <rect x="0" y="24" width="120" height="76" rx="11" fill="url(#folderOrangeGrad)" stroke="#EA4B12" stroke-width="1"></rect>
+                </svg>
+                <div class="relative z-10 flex flex-col gap-0.5 pt-5 text-on-primary">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-primary/90">Off Track</span>
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-primary tabular-nums">24%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Google Ads Goal Targets -->
+            <div class="flex flex-col gap-4 pt-1">
+              <!-- Goal 1: CPC Target -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4 18L11 6l3 5-7 12-3-5z" fill="#FBBF24"></path><path d="M11 6l3-1 6 11-3 2-6-12z" fill="#3B82F6"></path><circle cx="6.5" cy="17.5" r="2.5" fill="#10B981"></circle></svg>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Google Ads — CPC Target</span>
+                </div>
+                <div class="flex items-center justify-between text-text-muted">
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs">Current</span>
+                  <span data-design-text-token="label-xs" class="font-label text-label-xs">Target</span>
+                </div>
+                <div class="relative h-1.5 w-full rounded-full bg-surface-muted">
+                  <div class="h-full w-[80%] rounded-full bg-status-scheduled"></div>
+                  <span class="absolute top-1/2 left-[80%] -translate-x-1/2 -translate-y-1/2 h-2.5 w-2.5 rounded-full bg-status-scheduled ring-2 ring-surface-card"></span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">1200</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">1500</span>
+                </div>
+              </div>
+
+              <!-- Goal 2: Conversions Goal -->
+              <div class="flex items-center gap-2 pt-2 border-t border-border-hairline">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none"><path d="M4 18L11 6l3 5-7 12-3-5z" fill="#FBBF24"></path><path d="M11 6l3-1 6 11-3 2-6-12z" fill="#3B82F6"></path><circle cx="6.5" cy="17.5" r="2.5" fill="#10B981"></circle></svg>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Google Ads — Conversions Goal</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    // Interactive filter tabs
+    document.querySelectorAll('.analytics-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.analytics-tab').forEach(function (t) {
+          t.classList.remove('bg-surface-card', 'shadow-sm');
+          t.classList.add('bg-surface-subtle', 'border', 'border-border-hairline');
+        });
+        tab.classList.remove('bg-surface-subtle', 'border', 'border-border-hairline');
+        tab.classList.add('bg-surface-card', 'shadow-sm');
+      });
+    });
+  </script>
+
+
+<script id="scout-page-transitions-script">(function(){document.addEventListener('click',function(event){var link=event.target.closest('a[href]');if(!link||event.defaultPrevented||link.target==='_blank')return;var href=link.getAttribute('href');if(!href||href[0]==='#'||href.indexOf('://')>0||link.hasAttribute('download'))return;event.preventDefault();document.body.classList.add('scout-leaving');window.setTimeout(function(){window.location.href=href;},180);});})();</script><script id="scout-account-binding">(function(){function readUser(){try{var saved=localStorage.getItem('scout_user');if(saved)return JSON.parse(saved);for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i)||'';if(key.indexOf('sb-')===0&&key.endsWith('-auth-token')){var raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw.user)return raw.user;}}}catch(e){}return null}function apply(){var user=readUser();if(!user)return;var meta=user.user_metadata||{};var email=user.email||'';var rawName=user.name||meta.full_name||meta.name||email.split('@')[0]||'Scout User';var name=rawName.indexOf('@')>0?rawName.split('@')[0]:rawName;var parts=name.trim().split(/\s+/).filter(Boolean);var initials=(parts[0]||'S').slice(0,1)+(parts.length>1?parts[parts.length-1].slice(0,1):'');document.querySelectorAll('[aria-label="Agent operator profile"]').forEach(function(el){el.textContent=initials.toUpperCase();el.setAttribute('title',name);el.setAttribute('aria-label',name+' profile');el.style.display='grid';el.style.placeItems='center';el.style.fontWeight='600';});var profileImage=document.querySelector('[data-section="profile"] img[alt]');if(profileImage){var badge=document.createElement('div');badge.className=profileImage.className;badge.textContent=initials.toUpperCase();badge.setAttribute('aria-label',name+' avatar');badge.style.display='grid';badge.style.placeItems='center';badge.style.background='#141414';badge.style.color='#ff5719';badge.style.fontWeight='600';profileImage.replaceWith(badge);}var heading=document.getElementById('profile-heading');if(heading)heading.textContent=name;var form=document.getElementById('profile-form');if(form){var textInputs=form.querySelectorAll('input[type="text"]');if(textInputs[0]){textInputs[0].value=name;textInputs[0].setAttribute('value',name);}if(textInputs[2]){textInputs[2].value='Lead Conversion Agent';textInputs[2].setAttribute('value','Lead Conversion Agent');}if(textInputs[3]){var signature='Best, '+name+' · SCOUT Creator Partnerships';textInputs[3].value=signature;textInputs[3].setAttribute('value',signature);}}document.querySelectorAll('#profile-form input[type="email"]').forEach(function(input){input.value=email;input.setAttribute('value',email);});document.querySelectorAll('[data-user-email]').forEach(function(el){el.textContent=email;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();window.addEventListener('storage',apply);window.setTimeout(apply,500);})();</script></body></html>

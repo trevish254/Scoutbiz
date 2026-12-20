@@ -135,14 +135,133 @@ input[type=range] {
   --right-col: 0px;
 }
 
-.card {
+/* 2D scenes use the unified inspector. The old controls column is intentionally
+   removed from the grid so it cannot leave a blank white gutter beside the
+   stage. */
+.app-unified-2d {
+  grid-template-columns:
+    var(--rail-w) minmax(0, var(--templates-col)) minmax(min(320px, 100%), 1fr) minmax(0, var(--right-col));
+  grid-template-areas:
+    "rail templates stage right"
+    "rail templates bottom right";
+}
+
+.app-unified-2d > .controls {
+  display: none;
+}
+
+/* Keep the side panels continuous while the compact timeline occupies the
+   lower part of the stage. */
+.app-unified-2d > .templates,
+.app-unified-2d > .right {
+  grid-row: 1 / span 2;
+}
+
+.app-unified-2d .timeline {
+  height: 44px;
+  gap: 10px;
+}
+
+.app-unified-2d .tl-lane {
+  min-height: 34px;
+}
+
+.app-unified-2d .tl-audio-lane {
+  min-height: 28px;
+}
+
+.app-unified-2d .tl-lanes-foot {
+  min-height: 30px;
+}
+
+.tpl-category-heading {
+  cursor: default;
+  position: sticky;
+  top: 0;
+  z-index: 2;
   background: var(--card);
-  border-radius: 0px;
+  border-top: 1px solid var(--line);
+}
+
+.tpl-category-heading.active {
+  color: var(--fg);
+}
+
+.hyaline-slider-control {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+}
+
+.hyaline-slider-control > div:first-child {
+  width: 100%;
+  height: 100%;
+}
+
+.hyaline-slider-value {
+  position: absolute;
+  right: 9px;
+  bottom: 4px;
+  z-index: 2;
+  color: var(--fg-label);
+  font-size: var(--fs-micro);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.aspect-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.aspect-pill {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1;
+}
+
+.aspect-icon {
+  display: block;
+  width: 18px;
+  max-height: 22px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+
+.aspect-icon.custom {
+  width: 22px;
+  height: 16px;
+}
+
+.card {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  border-radius: var(--r-card);
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
+
+/* Rounded glass surfaces are most useful on the major editor islands; the
+   stage and timeline remain structurally flush with the workspace grid. */
+.app-unified-2d > .templates,
+.app-unified-2d > .right {
+  margin: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-radius: var(--r-card);
+  box-shadow: 0 20px 40px -12px rgba(20, 20, 20, .28);
+}
+
+.app-unified-2d > .templates { margin-right: 4px; }
+.app-unified-2d > .right { margin-left: 4px; }
 
 /* The panel contours. .rail, .templates, .controls, .right and .bottom each
    declare the one border that separates them from their neighbour, and they
@@ -1172,6 +1291,47 @@ input[type=range] {
   grid-area: right;
   border-left: 1px solid var(--line);
   transition: opacity 140ms ease;
+}
+
+/* The 2D inspector keeps scene, interactive effects, and canvas settings in
+   one surface so switching context does not change the editor geometry. */
+.unified-inspector {
+  min-height: 100%;
+}
+
+.inspector-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 10px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.inspector-tabs button {
+  min-height: 34px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.inspector-tabs button:hover,
+.inspector-tabs button.is-active {
+  color: var(--ink);
+}
+
+.inspector-tabs button.is-active {
+  border-bottom-color: var(--ink);
+}
+
+.inspector-tab-content {
+  min-height: calc(100% - 55px);
 }
 
 .app.right-collapsed .controls,
@@ -2815,6 +2975,106 @@ select.field {
   gap: 3px;
   max-height: 44vh;
   overflow-y: auto;
+}
+
+.tl-audio-lane {
+  display: grid;
+  grid-template-columns: var(--tl-axis-left) minmax(0, var(--tl-axis-w));
+  min-height: 38px;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--card-inset) 55%, transparent);
+}
+
+.tl-lane-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  color: var(--fg-label);
+  font-size: var(--fs-micro);
+  white-space: nowrap;
+}
+
+.tl-audio-icon {
+  width: 16px;
+  color: var(--fg-faint);
+  text-align: center;
+  font-size: 16px;
+}
+
+.tl-audio-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 12%, color-mix(in srgb, var(--line) 45%, transparent) 12% 12.15%);
+}
+
+.tl-audio-add {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  color: var(--fg-muted);
+  background: var(--card-inset);
+  border-radius: var(--r-chip);
+  padding: 5px 10px;
+  font-size: var(--fs-micro);
+  cursor: pointer;
+}
+
+.tl-audio-add:hover { color: var(--fg); background: var(--card-thumb); }
+.tl-audio-add span { color: var(--fg-faint); margin-left: 4px; }
+
+.tl-waveform {
+  position: absolute;
+  left: 130px;
+  right: 0;
+  height: 14px;
+  opacity: .35;
+  background: repeating-linear-gradient(90deg, var(--fg-faint) 0 2px, transparent 2px 5px, var(--fg-faint) 5px 6px, transparent 6px 10px);
+  mask-image: linear-gradient(transparent 0 35%, #000 35% 65%, transparent 65%);
+}
+
+.tl-bar-thumbs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  padding: 3px;
+  opacity: .9;
+  pointer-events: none;
+}
+
+.tl-bar-thumb {
+  flex: 1 1 0;
+  min-width: 18px;
+  border-radius: 2px;
+  background: var(--card-thumb) center / cover no-repeat;
+  filter: saturate(.9);
+}
+
+.tl-bar-thumbs + .tl-bar-label {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 3px rgba(0,0,0,.75);
+}
+
+.tl-bar-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.tl-bar-label small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255,255,255,.72);
+  font-size: 9px;
+  font-weight: 500;
 }
 
 .tl-lane {

@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCOUT — AI Chat &amp; Results</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#FF5719',
+        'brand-orange-soft': '#FF8B66',
+        'brand-orange-tint': '#FFEDE8',
+        'primary': '#141414',
+        'on-primary': '#FFFFFF',
+        'surface': '#F2F2F0',
+        'on-surface': '#141414',
+        'surface-card': '#FFFFFF',
+        'surface-muted': '#E6E6E4',
+        'surface-subtle': '#EAEAE8',
+        'dark-panel': '#141414',
+        'dark-card': '#1F1F1F',
+        'dark-elevated': '#262626',
+        'on-dark': '#FFFFFF',
+        'on-dark-muted': '#A3A3A3',
+        'text-muted': '#666666',
+        'text-subtle': '#6E6E6E',
+        'border-hairline': '#E8E8E6',
+        'status-positive-bg': '#D8F3DC',
+        'status-positive-text': '#2D6A4F',
+        'status-alert-bg': '#FFE5D9',
+        'status-alert-text': '#C92A2A',
+        'status-scheduled': '#3B82F6',
+        'status-completed': '#10B981',
+        'status-upcoming': '#9CA3AF',
+        'danger': '#CA3939',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'metric': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'metric-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+        'label-xs': ['12px', { lineHeight: '12px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<style id="scout-dock-consistency">
+nav[aria-label="Workspace navigation"] { box-sizing: border-box !important; }
+nav[aria-label="Workspace navigation"] > div { box-sizing: border-box !important; }
+html, body { scrollbar-width: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+body { min-height: 100vh !important; }
+body > div:first-of-type { min-height: 100vh !important; }
+@media (min-width: 900px) and (max-width: 1099px) {
+  body > div:first-of-type { zoom: .82; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1100px) and (max-width: 1599px) {
+  body > div:first-of-type { zoom: .90; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 1600px) {
+  body > div:first-of-type { zoom: 1; width: 100% !important; max-width: 1600px !important; }
+}
+@media (min-width: 769px) {
+  body > div:first-of-type > section:has(h1 svg) { min-height: 52px !important; height: 52px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 { font-size: 30px !important; line-height: 32px !important; }
+  body > div:first-of-type > section:has(h1 svg) h1 svg { width: 26px !important; height: 26px !important; }
+  body > div:first-of-type > section:has(h1 svg) > div { transform: scale(.80); transform-origin: left center; }
+  body > div:first-of-type > section:has(h1 svg) > div:last-child { transform-origin: right center; }
+}
+@media (min-width: 769px) {
+  nav[aria-label="Workspace navigation"]:not(.fixed) { width: 46px !important; min-width: 46px !important; align-self: flex-start !important; padding-top: 40px !important; position: fixed !important; left: 24px !important; top: 190px !important; z-index: 30 !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) ~ main { margin-left: 70px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) > div { width: 46px !important; min-width: 46px !important; padding: 4px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"]:not(.fixed) a,
+  nav[aria-label="Workspace navigation"]:not(.fixed) button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+@media (max-width: 768px) {
+  nav[aria-label="Workspace navigation"].fixed { left: 12px !important; right: 12px !important; bottom: 12px !important; height: 48px !important; }
+  nav[aria-label="Workspace navigation"].fixed > div { height: 48px !important; min-height: 48px !important; padding: 6px !important; gap: 4px !important; }
+  nav[aria-label="Workspace navigation"].fixed a,
+  nav[aria-label="Workspace navigation"].fixed button { width: 32px !important; height: 32px !important; flex: 0 0 32px !important; }
+}
+</style><style id="scout-page-transitions">
+body { --scout-transition: 180ms; }
+body > div:first-of-type { animation: scout-screen-in 360ms cubic-bezier(.2,0,0,1) both; }
+body::after { content:""; position:fixed; z-index:9999; inset:0 0 auto; height:3px; background:#ff5719; transform:scaleX(0); transform-origin:left; opacity:0; pointer-events:none; }
+body.scout-leaving::after { opacity:1; animation: scout-route-progress 180ms cubic-bezier(.2,0,0,1) forwards; }
+body.scout-leaving > div:first-of-type { animation: scout-screen-out 180ms cubic-bezier(.4,0,1,1) both; }
+body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translateX(-5px); opacity:.82; transition: transform 180ms ease, opacity 180ms ease; }
+@keyframes scout-screen-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes scout-screen-out { from { opacity:1; transform:none; } to { opacity:.72; transform:translateY(-4px); } }
+@keyframes scout-route-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { body > div:first-of-type, body.scout-leaving > div:first-of-type { animation:none; } body::after { display:none; } }
+</style></head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-brand-orange selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-4 relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation & Live Schedule Header (Shared Shell) -->
+    <header class="flex items-center justify-between gap-4 z-30">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Scout BI Home" class="h-11 w-11 shrink-0 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="12" r="3" fill="#FF5719"></circle>
+        </svg>
+      </button>
+
+      <!-- Center Obsidian Cadence Pill Bar -->
+      <div class="flex-1 max-w-[1060px] h-14 rounded-full bg-dark-panel text-on-dark px-2.5 flex items-center gap-3 shadow-lg">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-dark pl-2.5 pr-1 whitespace-nowrap">Your Schedule</span>
+
+        <button type="button" class="inline-flex items-center gap-2 rounded-full bg-dark-elevated px-3.5 py-2 text-on-dark transition-colors duration-state-change ease-state-change hover:bg-dark-card shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_today</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">28 Mar</span>
+        </button>
+
+        <div class="flex-1 h-10 rounded-full bg-brand-orange relative flex items-center px-1.5 gap-2">
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_1.png" alt="Luna Vale" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <div class="h-8 w-24 rounded-full bg-on-primary/25 flex items-center px-1 shrink-0">
+            <img src="images/image_2.png" alt="Kairo West" class="h-6 w-6 rounded-full object-cover">
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 mr-4 whitespace-nowrap">1 pm</span>
+
+          <div class="relative flex items-center shrink-0">
+            <div class="absolute -top-6 left-4 flex flex-col items-center pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-dark-panel text-on-dark px-2.5 py-0.5 rounded-full shadow-md whitespace-nowrap">2:20 pm</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-dark-panel -mt-0.5"></span>
+            </div>
+            <div class="h-8 rounded-full bg-surface-card text-on-surface pl-1 pr-3.5 flex items-center gap-2 shadow-sm">
+              <img src="images/image_3.png" alt="Jax Mercer" class="h-6 w-6 rounded-full object-cover">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface whitespace-nowrap">Proposal Review</span>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary ml-6 whitespace-nowrap">3:00 pm</span>
+        </div>
+
+        <button type="button" aria-label="Next outreach slot" class="h-10 w-10 shrink-0 rounded-full bg-dark-elevated text-on-dark flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-dark-card">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Right Global Actions -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute top-2.5 right-3 h-2 w-2 rounded-full bg-brand-orange ring-2 ring-surface-card"></span>
+        </button>
+
+        <button type="button" data-component-id="avatar-editable" data-component-type="avatar" data-component-variant="editable" aria-label="Agent operator profile" class="h-11 w-11 overflow-hidden rounded-full bg-surface-card ring-2 ring-surface-card shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90">
+          <img src="images/image_4.png" alt="Lead Conversion Agent" class="h-full w-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Brand Title, "+ New" CTA, Chat Mode Switcher & AI Agents Running Pill -->
+    <section class="flex flex-wrap items-center justify-between gap-6 pt-0.5">
+      <div class="flex items-center gap-6">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Go back" class="h-11 w-11 rounded-full bg-surface-card text-on-surface flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change hover:bg-surface-muted">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </button>
+
+        <h1 class="flex items-center font-display text-display-lg text-on-surface tracking-tight select-none">
+          <span data-design-text-token="display-lg">SC</span>
+          <svg class="w-10 h-10 mx-0.5 inline-block" viewBox="0 0 40 40" fill="none" aria-label="O">
+            <circle cx="20" cy="20" r="16.5" stroke="#FF5719" stroke-width="3.5" fill="#FFFFFF"></circle>
+            <circle cx="20" cy="20" r="10.5" stroke="#FF5719" stroke-width="3"></circle>
+            <circle cx="20" cy="20" r="4.5" fill="#FF5719"></circle>
+            <path d="M20 20L32 8" stroke="#141414" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span data-design-text-token="display-lg">UT</span>
+        </h1>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2.5 rounded-full bg-primary py-1.5 pl-1.5 pr-4 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-dark-elevated">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-dark-elevated text-on-dark" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">add</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">New</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+      </div>
+
+      <!-- Mode Switcher & Agent Status -->
+      <div class="flex items-center gap-10">
+        <div class="inline-flex items-center rounded-full bg-surface-subtle p-1 border border-border-hairline" role="tablist" aria-label="Workspace mode">
+          <button type="button" role="tab" aria-selected="true" class="mode-tab rounded-full bg-primary ring-1 ring-brand-orange px-4 py-1.5 text-on-primary shadow-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Chat Mode</span>
+          </button>
+          <a href="/scout-ui/scout_home/code.html" role="tab" aria-selected="false" class="mode-tab rounded-full px-4 py-1.5 text-text-muted hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+          </a>
+        </div>
+
+        <div class="inline-flex items-center gap-2.5 rounded-full bg-surface-card border border-border-hairline py-1.5 pl-3 pr-1.5 shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-text-muted" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-text-muted whitespace-nowrap">AI Agents Running</span>
+          <span class="h-6 w-6 rounded-full bg-surface-muted text-text-muted flex items-center justify-center font-label text-label-xs">W</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Area: Left Pill Dock + Chat Results + New Chat -->
+    <div class="relative flex gap-5 flex-1 min-h-0">
+
+      <!-- Compact Left Vertical Floating Pill Dock -->
+      <nav aria-label="Workspace navigation" class="flex flex-col items-center pt-10 shrink-0">
+        <div class="rounded-full bg-surface-card border border-border-hairline p-1 shadow-md flex flex-col items-center gap-1">
+          <a href="/scout-ui/scout_bi_dashboard/code.html" title="BI Dashboard" aria-label="BI Dashboard" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="/scout-ui/scout_home/code.html" title="Scout Home" aria-label="Scout Home" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">home</span>
+          </a>
+          <a href="code.html" title="AI Chat &amp; Results" aria-label="AI Chat &amp; Results" aria-current="page" class="relative h-8 w-8 rounded-full bg-brand-orange text-on-primary flex items-center justify-center shadow-sm transition-opacity duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+            <span class="absolute -left-2 top-1/2 -translate-y-1/2 h-1.5 w-1.5 rounded-full bg-brand-orange"></span>
+          </a>
+          <a href="/scout-ui/scout_conversions/code.html" title="Conversations" aria-label="Conversations" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+          </a>
+          <a href="/scout-ui/scout_outreach_post_schedule/code.html" title="Outreach &amp; Post Schedule" aria-label="Outreach &amp; Post Schedule" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit_calendar</span>
+          </a>
+          <a href="/scout-ui/scout_content_campaign_calendar/code.html" title="Content &amp; Campaign Calendar" aria-label="Content &amp; Campaign Calendar" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">calendar_month</span>
+          </a>
+          <a href="/scout-ui/scout_creator_search/code.html" title="Creator Search" aria-label="Creator Search" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_search</span>
+          </a>
+          <a href="/scout-ui/scout_global_scouting_reports/code.html" title="Global Scouting &amp; Reports" aria-label="Global Scouting &amp; Reports" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">public</span>
+          </a>
+          <a href="/scout-ui/scout_analytics/code.html" title="Marketing Performance Analytics" aria-label="Marketing Performance Analytics" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+          </a>
+          <span class="w-5 h-px bg-border-hairline my-0.5" aria-hidden="true"></span>
+          <a href="/scout-ui/scout_settings/code.html" title="Agent Settings" aria-label="Agent Settings" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- 2-Column AI Chat Workspace -->
+      <main class="flex-1 min-w-0 flex flex-col lg:flex-row gap-4 items-stretch">
+
+        <!-- Left Column: Obsidian Chat Results Panel -->
+        <aside class="w-full lg:w-[325px] shrink-0 rounded-xl bg-dark-panel text-on-dark p-4 shadow-lg flex flex-col gap-4">
+          <!-- Header -->
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-dark">Chat Results</h2>
+            <button type="button" aria-label="Collapse results" class="h-8 w-8 rounded-full bg-surface-card text-on-surface flex items-center justify-center hover:bg-surface-muted transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            </button>
+          </div>
+
+          <!-- Today Section -->
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted">Today</span>
+
+            <div class="rounded-xl bg-dark-card border border-dark-elevated p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="h-7 w-7 rounded-lg bg-brand-orange/20 text-brand-orange flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">image</span>
+                  </span>
+                  <div class="flex flex-col leading-tight">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark">Image Generation</span>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted">Today · 16 October</span>
+                  </div>
+                </div>
+                <button type="button" aria-label="Expand image generation" class="text-on-dark-muted hover:text-on-dark">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_full</span>
+                </button>
+              </div>
+
+              <!-- Generated Owl Image with Overlay Caption -->
+              <div class="relative rounded-lg overflow-hidden h-40">
+                <img src="images/image_5.png" alt="Owl Images generated art" class="h-full w-full object-cover">
+                <div class="absolute inset-x-2 bottom-2 rounded-lg bg-dark-panel/75 px-2.5 py-2 flex items-center gap-2.5">
+                  <span class="h-7 w-7 rounded-md bg-brand-orange text-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">image</span>
+                  </span>
+                  <div class="flex flex-col leading-tight min-w-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-dark truncate">Owl Images</span>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted truncate">Ara Owl, photorealistic, gray background</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Yesterday Section -->
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted">Yesterday</span>
+
+            <div class="rounded-xl bg-dark-card border border-dark-elevated p-3 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-brand-orange shrink-0"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-dark">AI Search</span>
+                </div>
+                <button type="button" aria-label="Expand AI search" class="text-on-dark-muted hover:text-on-dark">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_full</span>
+                </button>
+              </div>
+
+              <div class="flex flex-col divide-y divide-dark-elevated">
+                <button type="button" class="py-2 flex items-start gap-2.5 text-left hover:opacity-85">
+                  <span class="material-symbols-outlined text-body-md text-on-dark-muted mt-0.5 shrink-0" aria-hidden="true">chat_bubble_outline</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark truncate">How to decrease CAC?</span>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted truncate">Customer acquisition cost could be decr...</span>
+                  </div>
+                </button>
+
+                <button type="button" class="py-2 flex items-start gap-2.5 text-left hover:opacity-85">
+                  <span class="material-symbols-outlined text-body-md text-on-dark-muted mt-0.5 shrink-0" aria-hidden="true">chat_bubble_outline</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark truncate">How to decrease CAC?</span>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted truncate">Customer acquisition cost could be decr...</span>
+                  </div>
+                </button>
+
+                <button type="button" class="py-2 flex items-start gap-2.5 text-left hover:opacity-85">
+                  <span class="material-symbols-outlined text-body-md text-on-dark-muted mt-0.5 shrink-0" aria-hidden="true">chat_bubble_outline</span>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-dark truncate">How to decrease CAC?</span>
+                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-dark-muted truncate">Customer acquisition cost could be decr...</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Column: White New Chat Workspace -->
+        <section class="flex-1 min-w-0 rounded-xl bg-surface-card border border-border-hairline shadow-sm flex flex-col justify-between overflow-hidden">
+          <!-- New Chat Header -->
+          <div class="px-5 py-3.5 border-b border-border-hairline flex items-center justify-between">
+            <span class="material-symbols-outlined text-title-md text-brand-orange" aria-hidden="true">auto_awesome</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">New Chat</h2>
+            <button type="button" aria-label="Close chat" class="text-text-muted hover:text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Chat Conversation Body -->
+          <div class="flex-1 px-6 py-5 flex flex-col gap-5">
+            <!-- Greeting -->
+            <div class="flex items-center gap-3.5">
+              <img src="images/image_6.png" alt="Marry" class="h-11 w-11 rounded-full object-cover ring-2 ring-surface-subtle shrink-0">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="text-body-md text-text-muted">Hi, Marry!</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">How can I help you?</h3>
+              </div>
+            </div>
+
+            <!-- User Prompt Bubble with Floating WORD DOC & PDF FILE Badges -->
+            <div class="relative self-end max-w-[440px] pt-8">
+              <!-- Floating Document Badges -->
+              <div class="absolute top-0 right-2 flex items-center gap-1.5 pointer-events-none z-10">
+                <div class="rounded-md bg-surface-card border border-border-hairline px-2 py-1 shadow-md flex flex-col items-center -rotate-6">
+                  <span class="h-4 w-4 rounded bg-status-scheduled text-on-primary flex items-center justify-center text-[9px] font-bold">W</span>
+                  <span data-design-text-token="label-xs" class="font-label text-[9px] text-status-scheduled font-semibold mt-0.5">WORD DOC</span>
+                </div>
+                <div class="rounded-md bg-surface-card border border-border-hairline px-2 py-1 shadow-md flex flex-col items-center rotate-6">
+                  <span class="h-4 w-4 rounded bg-danger text-on-primary flex items-center justify-center text-[8px] font-bold">PDF</span>
+                  <span data-design-text-token="label-xs" class="font-label text-[9px] text-danger font-semibold mt-0.5">PDF FILE</span>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-surface-subtle px-4 py-3 text-body-md text-on-surface">
+                Imagine that you are the manager and make me the list of summary points of this documents.
+              </div>
+            </div>
+
+            <!-- AI Response Card + Quick Action Cards -->
+            <div class="flex items-start gap-3">
+              <img src="images/image_6.png" alt="Scout AI" class="h-7 w-7 rounded-full object-cover shrink-0 mt-1">
+
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="rounded-xl border border-border-hairline bg-surface-card p-4 flex flex-col gap-3.5 shadow-sm">
+                  <div class="flex items-start gap-3">
+                    <span class="h-5 w-5 rounded bg-brand-orange text-on-primary flex items-center justify-center font-label text-label-xs font-semibold shrink-0 mt-0.5">1</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-surface">Resilient Tourism</span>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-text-muted leading-relaxed">Despite the pandemic&#39;s impact, international tourism rebounded significantly in 2022, showing the industry&#39;s resilience.</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <span class="h-5 w-5 rounded bg-brand-orange text-on-primary flex items-center justify-center font-label text-label-xs font-semibold shrink-0 mt-0.5">2</span>
+                    <div class="flex flex-col gap-0.5">
+                      <span data-design-text-token="label-md" class="font-label text-label-md font-semibold text-on-surface">Growth Predictions</span>
+                      <p data-design-text-token="body-sm" class="text-body-sm text-text-muted leading-relaxed">Forecasts suggest that travel and tourism GDP will grow at 5.8% annually between 2022 and 2032, outpacing the overall economy.</p>
+                    </div>
+                  </div>
+
+                  <!-- 4 Capability Cards -->
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                    <!-- Chat Files -->
+                    <button type="button" class="rounded-xl border border-border-hairline bg-surface-card p-2.5 flex flex-col justify-between gap-2 hover:bg-surface-subtle/50 transition-colors text-left shadow-sm">
+                      <div class="h-16 rounded-lg bg-surface-subtle/60 flex items-center justify-center gap-1.5">
+                        <span class="h-9 w-7 rounded bg-surface-card border border-border-hairline shadow-sm flex flex-col justify-center gap-1 px-1">
+                          <span class="h-0.5 w-full bg-brand-orange rounded"></span>
+                          <span class="h-0.5 w-3/4 bg-text-muted/40 rounded"></span>
+                          <span class="h-0.5 w-full bg-text-muted/40 rounded"></span>
+                        </span>
+                        <span class="h-10 w-8 rounded bg-surface-card border border-border-hairline shadow-sm flex flex-col justify-center gap-1 px-1.5">
+                          <span class="h-0.5 w-full bg-brand-orange rounded"></span>
+                          <span class="h-0.5 w-full bg-text-muted/40 rounded"></span>
+                          <span class="h-0.5 w-2/3 bg-text-muted/40 rounded"></span>
+                        </span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-5 w-5 rounded bg-brand-orange-tint text-brand-orange flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">description</span>
+                        </span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Chat Files</span>
+                      </div>
+                    </button>
+
+                    <!-- Images -->
+                    <button type="button" class="rounded-xl border border-border-hairline bg-surface-card p-2.5 flex flex-col justify-between gap-2 hover:bg-surface-subtle/50 transition-colors text-left shadow-sm">
+                      <div class="h-16 rounded-lg bg-surface-subtle/60 flex items-center justify-center p-1.5">
+                        <img src="images/image_5.png" alt="Owl preview" class="h-12 w-16 rounded-md object-cover shadow-sm">
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-5 w-5 rounded bg-brand-orange-tint text-brand-orange flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">image</span>
+                        </span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Images</span>
+                      </div>
+                    </button>
+
+                    <!-- Translate -->
+                    <button type="button" class="rounded-xl border border-border-hairline bg-surface-card p-2.5 flex flex-col justify-between gap-2 hover:bg-surface-subtle/50 transition-colors text-left shadow-sm">
+                      <div class="h-16 rounded-lg bg-surface-subtle/60 flex items-center justify-center gap-1">
+                        <span class="h-8 w-8 rounded-md bg-brand-orange text-on-primary flex items-center justify-center font-display font-bold text-title-md shadow-sm">G</span>
+                        <span class="h-8 w-8 rounded-md bg-surface-card border border-border-hairline text-on-surface flex items-center justify-center font-semibold text-body-md shadow-sm">文</span>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-5 w-5 rounded bg-brand-orange-tint text-brand-orange flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">translate</span>
+                        </span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Translate</span>
+                      </div>
+                    </button>
+
+                    <!-- Audio Chat -->
+                    <button type="button" class="rounded-xl border border-border-hairline bg-surface-card p-2.5 flex flex-col justify-between gap-2 hover:bg-surface-subtle/50 transition-colors text-left shadow-sm">
+                      <div class="h-16 rounded-lg bg-surface-subtle/60 flex items-center justify-center px-2">
+                        <svg viewBox="0 0 120 36" class="w-full h-8" fill="none" aria-hidden="true">
+                          <path d="M4 18V18M10 14V22M16 10V26M22 15V21M28 6V30M34 12V24M40 8V28M46 14V22M52 4V32M58 10V26M64 13V23M70 7V29M76 11V25M82 15V21M88 9V27M94 13V23M100 10V26M106 14V22M112 16V20" stroke="#FF5719" stroke-width="2" stroke-linecap="round"></path>
+                          <path d="M7 16V20M19 12V24M31 9V27M43 11V25M55 8V28M67 10V26M79 13V23M91 11V25M103 15V21" stroke="#141414" stroke-width="1.5" stroke-linecap="round"></path>
+                        </svg>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-5 w-5 rounded bg-brand-orange-tint text-brand-orange flex items-center justify-center shrink-0">
+                          <span class="material-symbols-outlined text-label-xs" aria-hidden="true">mic</span>
+                        </span>
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface truncate">Audio Chat</span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Floating Message Actions -->
+              <div class="flex flex-col gap-2 text-text-muted pt-1 shrink-0">
+                <button type="button" aria-label="Edit response" class="h-7 w-7 rounded-full border border-border-hairline bg-surface-card flex items-center justify-center hover:text-on-surface"><span class="material-symbols-outlined text-label-xs" aria-hidden="true">edit</span></button>
+                <button type="button" aria-label="Copy response" class="h-7 w-7 rounded-full border border-border-hairline bg-surface-card flex items-center justify-center hover:text-on-surface"><span class="material-symbols-outlined text-label-xs" aria-hidden="true">content_copy</span></button>
+                <button type="button" aria-label="More options" class="h-7 w-7 rounded-full border border-border-hairline bg-surface-card flex items-center justify-center hover:text-on-surface"><span class="material-symbols-outlined text-label-xs" aria-hidden="true">more_horiz</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Chat Input Bar -->
+          <div class="px-5 py-3 border-t border-border-hairline flex items-center gap-3 bg-surface-card">
+            <button type="button" aria-label="Add context" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle_outline</span></button>
+            <button type="button" aria-label="Attach file" class="text-text-muted hover:text-on-surface"><span class="material-symbols-outlined text-title-md" aria-hidden="true">attach_file</span></button>
+            <input type="text" placeholder="Ask me anything ..." aria-label="Ask me anything" class="flex-1 border-0 bg-transparent p-0 text-body-md text-on-surface placeholder:text-text-muted focus:ring-0">
+            <button type="button" aria-label="Send message" class="h-9 w-9 rounded-full bg-brand-orange text-on-primary flex items-center justify-center shadow-sm hover:opacity-95 transition-opacity shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+<script id="scout-page-transitions-script">(function(){document.addEventListener('click',function(event){var link=event.target.closest('a[href]');if(!link||event.defaultPrevented||link.target==='_blank')return;var href=link.getAttribute('href');if(!href||href[0]==='#'||href.indexOf('://')>0||link.hasAttribute('download'))return;event.preventDefault();document.body.classList.add('scout-leaving');window.setTimeout(function(){window.location.href=href;},180);});})();</script><script id="scout-account-binding">(function(){function readUser(){try{var saved=localStorage.getItem('scout_user');if(saved)return JSON.parse(saved);for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i)||'';if(key.indexOf('sb-')===0&&key.endsWith('-auth-token')){var raw=JSON.parse(localStorage.getItem(key)||'{}');if(raw.user)return raw.user;}}}catch(e){}return null}function apply(){var user=readUser();if(!user)return;var meta=user.user_metadata||{};var email=user.email||'';var rawName=user.name||meta.full_name||meta.name||email.split('@')[0]||'Scout User';var name=rawName.indexOf('@')>0?rawName.split('@')[0]:rawName;var parts=name.trim().split(/\s+/).filter(Boolean);var initials=(parts[0]||'S').slice(0,1)+(parts.length>1?parts[parts.length-1].slice(0,1):'');document.querySelectorAll('[aria-label="Agent operator profile"]').forEach(function(el){el.textContent=initials.toUpperCase();el.setAttribute('title',name);el.setAttribute('aria-label',name+' profile');el.style.display='grid';el.style.placeItems='center';el.style.fontWeight='600';});var profileImage=document.querySelector('[data-section="profile"] img[alt]');if(profileImage){var badge=document.createElement('div');badge.className=profileImage.className;badge.textContent=initials.toUpperCase();badge.setAttribute('aria-label',name+' avatar');badge.style.display='grid';badge.style.placeItems='center';badge.style.background='#141414';badge.style.color='#ff5719';badge.style.fontWeight='600';profileImage.replaceWith(badge);}var heading=document.getElementById('profile-heading');if(heading)heading.textContent=name;var form=document.getElementById('profile-form');if(form){var textInputs=form.querySelectorAll('input[type="text"]');if(textInputs[0]){textInputs[0].value=name;textInputs[0].setAttribute('value',name);}if(textInputs[2]){textInputs[2].value='Lead Conversion Agent';textInputs[2].setAttribute('value','Lead Conversion Agent');}if(textInputs[3]){var signature='Best, '+name+' · SCOUT Creator Partnerships';textInputs[3].value=signature;textInputs[3].setAttribute('value',signature);}}document.querySelectorAll('#profile-form input[type="email"]').forEach(function(input){input.value=email;input.setAttribute('value',email);});document.querySelectorAll('[data-user-email]').forEach(function(el){el.textContent=email;});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();window.addEventListener('storage',apply);window.setTimeout(apply,500);})();</script></body></html>

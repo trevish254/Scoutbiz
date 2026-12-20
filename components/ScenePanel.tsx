@@ -143,8 +143,11 @@ export default function ScenePanel() {
 
   const template = getTemplate(activeTemplateId);
   const visibleControls = template.controls.filter((def) => controlVisible(def, values));
-  const primaryControls = visibleControls.filter((def) => !def.advanced);
-  const advancedControls = visibleControls.filter((def) => def.advanced);
+  // Offset is a core framing control for interactive/card scenes. Keep it in
+  // the main inspector after the panel consolidation; it used to be visible
+  // alongside the other layout controls before advanced controls were split.
+  const primaryControls = visibleControls.filter((def) => !def.advanced || def.key === 'offset');
+  const advancedControls = visibleControls.filter((def) => def.advanced && def.key !== 'offset');
   const sections = ['Layout', 'Motion', 'Depth', 'Finish'] as const;
 
   const getControlSection = (def: ControlDef): 'Layout' | 'Motion' | 'Depth' | 'Finish' => {
@@ -185,7 +188,7 @@ export default function ScenePanel() {
             <div className="ctl-section" key={section}>
               <div className="ctl-section-title">{section}</div>
               {controls.map((def) => (
-                <ControlRow key={def.key} def={def} value={values[def.key]} onChange={(val) => setValue(def.key, val)} />
+                <ControlRow key={def.key} def={def} value={values[def.key] ?? def.default} onChange={(val) => setValue(def.key, val)} />
               ))}
             </div>
           );
@@ -201,7 +204,7 @@ export default function ScenePanel() {
               Advanced settings <span>{advancedOpen ? '−' : '+'}</span>
             </button>
             {advancedOpen && advancedControls.map((def) => (
-              <ControlRow key={def.key} def={def} value={values[def.key]} onChange={(val) => setValue(def.key, val)} />
+              <ControlRow key={def.key} def={def} value={values[def.key] ?? def.default} onChange={(val) => setValue(def.key, val)} />
             ))}
           </div>
         )}

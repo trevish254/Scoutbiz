@@ -6,6 +6,7 @@ import type { ControlDef } from '@/lib/types';
 import MobileSheet from './MobileSheet';
 import { useMobileInteractions } from './MobileInteractions';
 import ColorPicker from './ColorPicker';
+import HyalineLevel from './HyalineLevel';
 
 export { ColorPicker };
 
@@ -29,7 +30,7 @@ export function ControlRow({ def, value, onChange }: RowProps) {
 
 function renderControl(def: ControlDef, value: any, onChange: (v: any) => void) {
   switch (def.type) {
-    case 'slider': return <SliderControl def={def} value={value} onChange={onChange} />;
+    case 'slider': return <HyalineSliderControl def={def} value={value} onChange={onChange} />;
     case 'toggle': return <ToggleControl def={def} value={value} onChange={onChange} />;
     case 'pills': return <PillsControl def={def} value={value} onChange={onChange} />;
     case 'select': return <SelectControl def={def} value={value} onChange={onChange} />;
@@ -40,6 +41,38 @@ function renderControl(def: ControlDef, value: any, onChange: (v: any) => void) 
     case 'text': return <TextControl value={value} onChange={onChange} />;
     default: return null;
   }
+}
+
+function HyalineSliderControl({ def, value, onChange }: RowProps) {
+  const min = def.min ?? 0;
+  const max = def.max ?? 100;
+  const step = def.step ?? 1;
+  const count = Math.max(2, Math.min(11, Math.round((max - min) / step) + 1));
+  const numeric = Number(value);
+  const safe = Number.isFinite(numeric) ? numeric : min;
+  const selected = Math.max(1, Math.min(count, Math.round((safe - min) / (max - min || 1) * (count - 1)) + 1));
+  const decimals = def.precision ?? (step < 1 ? Math.min(3, Math.ceil(-Math.log10(step))) : 0);
+  const items = Array.from({ length: count }, (_, i) => {
+    const v = min + ((max - min) * i) / Math.max(1, count - 1);
+    return Number(v.toFixed(decimals)).toString();
+  });
+  return (
+    <div className="hyaline-slider-control">
+      <HyalineLevel
+        items={items}
+        selected={selected}
+        ends={{ show: true, start: items[0], end: items[items.length - 1] }}
+        background="transparent"
+        scale={160}
+        onChange={(index: number) => {
+          const next = min + ((max - min) * index) / Math.max(1, count - 1);
+          const snapped = Math.round(next / step) * step;
+          onChange(Number(Math.max(min, Math.min(max, snapped)).toFixed(4)));
+        }}
+      />
+      <span className="hyaline-slider-value">{safe.toFixed(decimals)}{def.unit ?? ''}</span>
+    </div>
+  );
 }
 
 // Dragging past an end gives the track's pushed edge instead of stopping

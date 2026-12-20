@@ -16,6 +16,11 @@ const BG_SOURCES: { id: 'color' | 'image' | 'card'; label: string }[] = [
   { id: 'card', label: 'From card' },
 ];
 
+function AspectIcon({ ratio }: { ratio: string }) {
+  const [w, h] = ratio.split(':').map(Number);
+  return <span className={`aspect-icon ${h > w ? 'portrait' : ''}`} style={{ aspectRatio: `${w} / ${h}` }} aria-hidden="true" />;
+}
+
 // Pixel input that commits on blur/Enter so half-typed values don't
 // resize the canvas mid-keystroke.
 // min/max default to canvas pixels; the card shape reuses this for a ratio,
@@ -86,7 +91,7 @@ export default function CanvasPanel({ is3DMode = false }: { is3DMode?: boolean }
             <label className="ctl-label">Aspect</label>
             <div className="pills aspect-pills">
               {Object.keys(ASPECTS).map((a) => (
-                <button key={a} className={`pill ${aspect === a ? 'active' : ''}`} onClick={() => setAspect(a)}>{a}</button>
+                <button key={a} className={`pill aspect-pill ${aspect === a ? 'active' : ''}`} onClick={() => setAspect(a)}><AspectIcon ratio={a} /><span>{a}</span></button>
               ))}
               <button className={`pill ${aspect === 'custom' ? 'active' : ''}`} onClick={() => setCustomDims(customW, customH)}>W×H</button>
             </div>
