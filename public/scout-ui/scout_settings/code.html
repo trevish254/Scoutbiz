@@ -483,6 +483,20 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                 </button>
               </div>
 
+              <article id="instagram-account-card" class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span id="instagram-account-avatar" class="h-10 w-10 shrink-0 rounded-full bg-brand-orange text-white flex items-center justify-center shadow-sm">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
+                  </span>
+                  <div class="min-w-0">
+                    <h4 class="font-title text-title-md text-on-surface dark:text-on-dark">Instagram</h4>
+                    <p id="instagram-account-status" class="text-body-sm text-text-muted dark:text-on-dark-muted">Connect an Instagram account to manage it from Scout.</p>
+                  </div>
+                </div>
+                <a id="connect-instagram-btn" href="/api/meta/instagram/connect" class="shrink-0 rounded-full bg-primary dark:bg-dark-card px-4 py-2 font-label text-label-md text-on-primary hover:bg-dark-elevated">Connect Instagram</a>
+              </article>
+
+              <script id="scout-instagram-accounts">(function(){var status=document.getElementById('instagram-account-status');var button=document.getElementById('connect-instagram-btn');var avatar=document.getElementById('instagram-account-avatar');if(!status||!button)return;function render(accounts){if(!accounts||!accounts.length){status.textContent='Connect an Instagram account to manage it from Scout.';return;}var account=accounts[0];var label=account.username?'@'+account.username:(account.display_name||'Connected account');status.textContent='Connected as '+label;button.textContent='Reconnect Instagram';avatar.innerHTML=account.profile_picture_url?'<img src="'+account.profile_picture_url+'" alt="" class="h-10 w-10 rounded-full object-cover">':'<span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>';avatar.className='h-10 w-10 shrink-0 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm overflow-hidden';}fetch('/api/meta/instagram/accounts',{credentials:'include'}).then(function(response){if(!response.ok)throw new Error('not signed in');return response.json();}).then(function(payload){render(payload.accounts);}).catch(function(){status.textContent='Sign in to this Scout domain before connecting Instagram.';});if(new URLSearchParams(window.location.search).get('connected')==='instagram'){status.textContent='Instagram connected successfully. Loading account…';window.history.replaceState({},'',window.location.pathname);}})();</script>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Integration 1 -->
                 <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">

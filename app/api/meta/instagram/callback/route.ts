@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { encryptMetaToken } from '@/lib/meta-token';
+import { createServerSupabaseClient } from '@/lib/supabase/server';
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char] ?? char));
+}
 
 function resultPage(title: string, message: string, success: boolean) {
   const color = success ? '#138a52' : '#c62828';
-  return new NextResponse(`<!doctype html><html><head><meta charset="utf-8"><title>${title}</title></head><body style="font-family:Arial,sans-serif;background:#f4f4f2;padding:48px;color:#141414"><main style="max-width:560px;margin:auto;background:#fff;border-radius:20px;padding:32px;box-shadow:0 12px 40px #0001"><div style="color:${color};font-weight:700;margin-bottom:12px">${success ? 'Instagram connected' : 'Instagram connection failed'}</div><h1 style="margin:0 0 12px">${title}</h1><p style="line-height:1.6">${message}</p><p>You can close this window and return to Scout.</p></main></body></html>`, {
+  return new NextResponse(`<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head><body style="font-family:Arial,sans-serif;background:#f4f4f2;padding:48px;color:#141414"><main style="max-width:560px;margin:auto;background:#fff;border-radius:20px;padding:32px;box-shadow:0 12px 40px #0001"><div style="color:${color};font-weight:700;margin-bottom:12px">${success ? 'Instagram connected' : 'Instagram connection failed'}</div><h1 style="margin:0 0 12px">${escapeHtml(title)}</h1><p style="line-height:1.6">${escapeHtml(message)}</p><p>You can close this window and return to Scout.</p></main></body></html>`, {
     status: success ? 200 : 400,
     headers: { 'content-type': 'text/html; charset=utf-8' },
   });
@@ -44,9 +50,35 @@ export async function GET(request: NextRequest) {
     return resultPage('Token exchange failed', tokenBody?.error?.message ?? 'Meta did not return an access token.', false);
   }
 
-  // Tokens are deliberately not returned in HTML, logs, query strings, or the browser.
-  // Persistence will be added with the Scout workspace/account database model.
-  const response = resultPage('Instagram is connected', 'Meta accepted the authorization and Scout successfully exchanged the code for an access token. The token is intentionally not exposed in this browser response.', true);
+  const supabase = await createServerSupabaseClient();
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    return resultPage('Sign in required', 'Sign in to Scout on this same ngrok or production domain before connecting Instagram.', false);
+  }
+
+  const profileResponse = await fetch(`https://graph.instagram.com/me?fields=id,username,name,profile_picture_url&access_token=${encodeURIComponent(tokenBody.access_token)}`, { cache: 'no-store' });
+  const profile = await profileResponse.json().catch(() => null) as { id?: string; username?: string; name?: string; profile_picture_url?: string } | null;
+  const providerAccountId = profile?.id ?? String((tokenBody as { user_id?: string }).user_id ?? '');
+  if (!providerAccountId) return resultPage('Instagram profile unavailable', 'Meta returned a token but no Instagram account identifier.', false);
+
+  const { error: saveError } = await supabase.from('social_accounts').upsert({
+    owner_id: user.id,
+    provider: 'instagram',
+    provider_account_id: providerAccountId,
+    username: profile?.username ?? null,
+    display_name: profile?.name ?? profile?.username ?? 'Instagram account',
+    profile_picture_url: profile?.profile_picture_url ?? null,
+    access_token_ciphertext: encryptMetaToken(tokenBody.access_token),
+    token_expires_at: typeof (tokenBody as { expires_in?: number }).expires_in === 'number'
+      ? new Date(Date.now() + (tokenBody as { expires_in: number }).expires_in * 1000).toISOString()
+      : null,
+    scopes: String((tokenBody as { scope?: string }).scope ?? '').split(',').map((scope) => scope.trim()).filter(Boolean),
+  }, { onConflict: 'owner_id,provider,provider_account_id' });
+
+  if (saveError) return resultPage('Could not save Instagram', 'The Instagram authorization succeeded, but Scout could not save the connected account. Check that you are signed in and try again.', false);
+
+  // Tokens are never returned in HTML, logs, query strings, or the browser.
+  const response = NextResponse.redirect(new URL('/scout-ui/scout_settings/code.html?connected=instagram', request.url));
   response.cookies.delete('scout_meta_oauth_state');
   return response;
 }
