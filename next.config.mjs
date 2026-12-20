@@ -25,6 +25,7 @@ const deploymentMode = requestedDeploymentMode === 'hosted' || requestedDeployme
 const nextConfig = {
   reactStrictMode: false, // avoid double Pixi mount in dev
   devIndicators: false,   // hide the dev overlay badge (it covers the play button)
+  allowedDevOrigins: ['swiftness-cranial-pebbly.ngrok-free.dev'],
   ...(isStatic && {
     output: 'export',
     basePath,
