@@ -161,7 +161,7 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
 @keyframes scout-screen-out { from { opacity:1; transform:none; } to { opacity:.72; transform:translateY(-4px); } }
 @keyframes scout-route-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { body > div:first-of-type, body.scout-leaving > div:first-of-type { animation:none; } body::after { display:none; } }
-</style></head>
+</style><script src="/scout-ui/scout_content_campaign_calendar/brand-post-composer.js" defer></script></head>
 <body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-brand-orange selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
   <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto px-6 py-5 flex flex-col gap-4 relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -318,6 +318,9 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
           </a>
           <span class="w-5 h-px bg-border-hairline my-0.5" aria-hidden="true"></span>
+          <a href="/scout-ui/scout_profile/code.html" title="Instagram Profile" aria-label="Instagram Profile" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+          </a>
           <a href="/scout-ui/scout_settings/code.html" title="Agent Settings" aria-label="Agent Settings" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
           </a>
@@ -347,7 +350,7 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
             <button type="button" class="brand-tab rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
               <span data-design-text-token="label-md" class="font-label text-label-md">Rivet &amp; Wren</span>
             </button>
-            <button type="button" class="inline-flex items-center gap-1 rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
+            <button id="add-brand-button" type="button" class="inline-flex items-center gap-1 rounded-full bg-surface-subtle/80 border border-border-hairline px-3.5 py-1.5 text-on-surface hover:bg-surface-card transition-colors">
               <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">add</span>
               <span data-design-text-token="label-md" class="font-label text-label-md">Add Brand</span>
             </button>
@@ -369,13 +372,15 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                   <button type="button" class="text-label-xs font-label text-text-muted hover:text-on-surface">Manage</button>
                 </div>
 
-                <div class="flex items-center gap-4">
-                  <div class="flex flex-col items-center gap-1">
+                <div id="calendar-channel-list" class="flex items-center gap-4">
+                  <div id="instagram-channel" class="flex flex-col items-center gap-1" data-instagram-channel>
                     <div class="relative">
-                      <img src="images/image_3.png" alt="Nevo David" class="h-10 w-10 rounded-full object-cover ring-1 ring-border-hairline">
+                      <div data-instagram-avatar class="h-10 w-10 rounded-full bg-surface-muted text-text-muted flex items-center justify-center ring-1 ring-border-hairline">
+                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+                      </div>
                       <span class="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-brand-orange text-on-primary flex items-center justify-center text-[8px] font-bold ring-1 ring-surface-card">IG</span>
                     </div>
-                    <span data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Nevo David</span>
+                    <span data-instagram-channel-name data-design-text-token="label-xs" class="font-label text-label-xs text-on-surface">Loading Instagram...</span>
                   </div>
 
                   <div class="flex flex-col items-center gap-1">
@@ -471,12 +476,12 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
           </aside>
 
           <!-- Right Panel: August 2026 Calendar Grid -->
-          <section class="flex-1 min-w-0 rounded-xl bg-surface-card border border-border-hairline p-4 shadow-sm flex flex-col gap-3">
+          <section class="flex-1 min-w-0 min-h-0 overflow-hidden rounded-xl bg-surface-card border border-border-hairline p-4 shadow-sm flex flex-col gap-3">
 
             <!-- Calendar Toolbar -->
             <div class="flex flex-wrap items-center justify-between gap-3">
               <button type="button" class="inline-flex items-center gap-1.5 rounded-full border border-border-hairline bg-surface-card px-3.5 py-1.5 text-on-surface hover:bg-surface-subtle transition-colors">
-                <span data-design-text-token="label-md" class="font-label text-label-md">August 2026</span>
+                <span id="calendar-period-label" data-design-text-token="label-md" class="font-label text-label-md">Scheduled posts</span>
                 <span class="material-symbols-outlined text-body-md text-text-muted" aria-hidden="true">keyboard_arrow_down</span>
               </button>
 
@@ -494,34 +499,34 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
             </div>
 
             <!-- 5-Day Schedule Grid -->
-            <div class="flex-1 flex flex-col min-w-0">
+            <div class="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
               <!-- Day Headers -->
               <div class="grid grid-cols-[44px_repeat(5,minmax(0,1fr))] border-b border-border-hairline pb-2">
                 <div></div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center" data-calendar-date="2026-08-14">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">14</span>
                   <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Sun</span>
                 </div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center" data-calendar-date="2026-08-15">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">15</span>
                   <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Mon</span>
                 </div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center" data-calendar-date="2026-08-16">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">16</span>
                   <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Tue</span>
                 </div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center" data-calendar-date="2026-08-17">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">17</span>
                   <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Wed</span>
                 </div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center" data-calendar-date="2026-08-18">
                   <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">18</span>
                   <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted">Thu</span>
                 </div>
               </div>
 
               <!-- Time Slots + Campaign Cards Grid -->
-              <div class="relative flex-1 grid grid-cols-[44px_repeat(5,minmax(0,1fr))] grid-rows-[repeat(5,96px)]">
+              <div id="calendar-grid" class="relative flex-1 min-h-0 grid grid-cols-[44px_repeat(5,minmax(0,1fr))] grid-rows-[repeat(17,96px)]">
 
                 <!-- Background Hour Lines & Labels -->
                 <div class="col-start-1 row-start-1 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">08:00</span></div>
@@ -539,137 +544,34 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                 <div class="col-start-1 row-start-5 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">12:00</span></div>
                 <div class="col-start-2 col-span-5 row-start-5 grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
 
-                <!-- Card 1: Sun 14, 09:00 -->
-                <article class="col-start-2 row-start-2 row-span-2 p-1.5 z-10 self-start">
-                  <div class="rounded-lg bg-surface-card border border-border-hairline shadow-md overflow-hidden flex flex-col">
-                    <div class="relative h-24 w-full">
-                      <img src="images/image_5.png" alt="Emerald fragrance bottle" class="h-full w-full object-cover">
-                      <button type="button" aria-label="Post options" class="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-dark-panel/50 text-on-dark flex items-center justify-center hover:bg-dark-panel">
-                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span>
-                      </button>
-                      <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface-card via-surface-card/70 to-transparent"></div>
-                    </div>
-                    <div class="px-2.5 pb-2.5 -mt-5 relative flex flex-col gap-1">
-                      <div class="flex items-center gap-2">
-                        <img src="images/image_3.png" alt="Nevo David" class="h-7 w-7 rounded-md object-cover ring-2 ring-surface-card shrink-0">
-                        <div class="flex flex-col leading-tight min-w-0">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-surface truncate">Nevo David</span>
-                          <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted truncate">@nevo_david</span>
-                        </div>
-                      </div>
-                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate pt-0.5">Meet the new eau de...</p>
-                      <div>
-                        <span data-design-text-token="label-xs" class="inline-block rounded-md bg-surface-subtle px-2 py-0.5 font-label text-label-xs text-text-muted">#newdrop</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                <div class="col-start-1 row-start-6 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">13:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-6 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-7 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">14:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-7 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-8 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">15:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-8 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-9 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">16:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-9 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-10 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">17:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-10 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-11 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">18:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-11 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-12 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">19:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-12 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-13 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">20:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-13 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-14 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">21:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-14 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-15 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">22:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-15 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-16 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">23:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-16 border-b border-border-hairline grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="col-start-1 row-start-17 pt-2 pr-2 text-right text-text-muted"><span data-design-text-token="label-xs" class="font-label text-label-xs tabular-nums">24:00</span></div>
+                <div class="col-start-2 col-span-5 row-start-17 grid grid-cols-5 divide-x divide-border-hairline"><div></div><div></div><div></div><div></div><div></div></div>
 
-                <!-- Card 2: Mon 15, 10:00 -->
-                <article class="col-start-3 row-start-3 row-span-2 p-1.5 z-10 self-start">
-                  <div class="rounded-lg bg-surface-card border border-border-hairline shadow-md overflow-hidden flex flex-col">
-                    <div class="relative h-24 w-full">
-                      <img src="images/image_6.png" alt="Frosted beige fragrance bottle" class="h-full w-full object-cover">
-                      <button type="button" aria-label="Post options" class="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-dark-panel/40 text-on-dark flex items-center justify-center hover:bg-dark-panel">
-                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span>
-                      </button>
-                      <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface-card via-surface-card/70 to-transparent"></div>
-                    </div>
-                    <div class="px-2.5 pb-2.5 -mt-5 relative flex flex-col gap-1">
-                      <div class="flex items-center gap-2">
-                        <div class="h-7 w-7 rounded-md bg-text-muted text-on-primary flex items-center justify-center font-display font-bold text-body-md ring-2 ring-surface-card shrink-0">N</div>
-                        <div class="flex flex-col leading-tight min-w-0">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-surface truncate">Nova Clay</span>
-                          <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted truncate">@nova_clay</span>
-                        </div>
-                      </div>
-                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate pt-0.5">Discover our new 30-...</p>
-                      <div>
-                        <span data-design-text-token="label-xs" class="inline-block rounded-md bg-surface-subtle px-2 py-0.5 font-label text-label-xs text-text-muted">#discovery</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 3: Tue 16, 08:30 -->
-                <article class="col-start-4 row-start-1 row-span-2 p-1.5 pt-8 z-10 self-start">
-                  <div class="rounded-lg bg-surface-card border border-border-hairline shadow-md overflow-hidden flex flex-col">
-                    <div class="relative h-24 w-full">
-                      <img src="images/image_7.png" alt="Amber glass fragrance bottle" class="h-full w-full object-cover">
-                      <button type="button" aria-label="Post options" class="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-dark-panel/50 text-on-dark flex items-center justify-center hover:bg-dark-panel">
-                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span>
-                      </button>
-                      <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface-card via-surface-card/70 to-transparent"></div>
-                    </div>
-                    <div class="px-2.5 pb-2.5 -mt-5 relative flex flex-col gap-1">
-                      <div class="flex items-center gap-2">
-                        <img src="images/image_3.png" alt="Nevo David" class="h-7 w-7 rounded-md object-cover ring-2 ring-surface-card shrink-0">
-                        <div class="flex flex-col leading-tight min-w-0">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-surface truncate">Nevo David</span>
-                          <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted truncate">@nevo_david</span>
-                        </div>
-                      </div>
-                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate pt-0.5">We&#39;re partnering with...</p>
-                      <div>
-                        <span data-design-text-token="label-xs" class="inline-block rounded-md bg-surface-subtle px-2 py-0.5 font-label text-label-xs text-text-muted">#limited</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 4: Wed 17, 10:30 -->
-                <article class="col-start-5 row-start-3 row-span-3 p-1.5 pt-8 z-10 self-start">
-                  <div class="rounded-lg bg-surface-card border border-border-hairline shadow-md overflow-hidden flex flex-col">
-                    <div class="relative h-24 w-full">
-                      <img src="images/image_8.png" alt="Crimson luxury fragrance bottle" class="h-full w-full object-cover">
-                      <button type="button" aria-label="Post options" class="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-dark-panel/50 text-on-dark flex items-center justify-center hover:bg-dark-panel">
-                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span>
-                      </button>
-                      <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface-card via-surface-card/70 to-transparent"></div>
-                    </div>
-                    <div class="px-2.5 pb-2.5 -mt-5 relative flex flex-col gap-1">
-                      <div class="flex items-center gap-2">
-                        <div class="h-7 w-7 rounded-md bg-text-muted text-on-primary flex items-center justify-center font-display font-bold text-body-md ring-2 ring-surface-card shrink-0">N</div>
-                        <div class="flex flex-col leading-tight min-w-0">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-surface truncate">Nova Clay</span>
-                          <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted truncate">@nova_clay</span>
-                        </div>
-                      </div>
-                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate pt-0.5">Limited bottle, weeke...</p>
-                      <div>
-                        <span data-design-text-token="label-xs" class="inline-block rounded-md bg-surface-subtle px-2 py-0.5 font-label text-label-xs text-text-muted">#limited</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-
-                <!-- Card 5: Thu 18, 09:00 -->
-                <article class="col-start-6 row-start-2 row-span-2 p-1.5 z-10 self-start">
-                  <div class="rounded-lg bg-surface-card border border-border-hairline shadow-md overflow-hidden flex flex-col">
-                    <div class="relative h-24 w-full">
-                      <img src="images/image_9.png" alt="Obsidian fragrance bottle" class="h-full w-full object-cover">
-                      <button type="button" aria-label="Post options" class="absolute top-1.5 right-1.5 h-6 w-6 rounded-full bg-dark-panel/50 text-on-dark flex items-center justify-center hover:bg-dark-panel">
-                        <span class="material-symbols-outlined text-body-md" aria-hidden="true">more_vert</span>
-                      </button>
-                      <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-surface-card via-surface-card/70 to-transparent"></div>
-                    </div>
-                    <div class="px-2.5 pb-2.5 -mt-5 relative flex flex-col gap-1">
-                      <div class="flex items-center gap-2">
-                        <div class="h-7 w-7 rounded-md bg-text-muted text-on-primary flex items-center justify-center ring-2 ring-surface-card shrink-0">
-                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">hexagon</span>
-                        </div>
-                        <div class="flex flex-col leading-tight min-w-0">
-                          <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold text-on-surface truncate">Acme Co</span>
-                          <span data-design-text-token="label-xs" class="font-label text-label-xs text-text-muted truncate">@acme_co</span>
-                        </div>
-                      </div>
-                      <p data-design-text-token="body-sm" class="text-body-sm text-on-surface truncate pt-0.5">New collection drops...</p>
-                      <div>
-                        <span data-design-text-token="label-xs" class="inline-block rounded-md bg-surface-subtle px-2 py-0.5 font-label text-label-xs text-text-muted">#teaser</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                <div id="calendar-empty-state" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <span class="rounded-full bg-surface-subtle px-4 py-2 font-label text-label-sm text-text-muted">No scheduled posts in this view</span>
+                </div>
 
               </div>
             </div>

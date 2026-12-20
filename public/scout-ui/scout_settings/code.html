@@ -301,6 +301,9 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
           </a>
           <span class="w-5 h-px bg-border-hairline dark:bg-dark-elevated my-0.5" aria-hidden="true"></span>
+          <a href="/scout-ui/scout_profile/code.html" title="Instagram Profile" aria-label="Instagram Profile" class="h-8 w-8 rounded-full text-on-surface flex items-center justify-center transition-colors duration-state-change hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person</span>
+          </a>
           <a href="code.html" title="Agent Settings" aria-label="Agent Settings" aria-current="page" class="h-8 w-8 rounded-full bg-primary dark:bg-brand-orange text-on-primary flex items-center justify-center shadow-sm transition-colors duration-state-change hover:bg-dark-elevated">
             <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
           </a>
@@ -498,15 +501,15 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
 
               <script id="scout-instagram-accounts">(function(){var status=document.getElementById('instagram-account-status');var button=document.getElementById('connect-instagram-btn');var avatar=document.getElementById('instagram-account-avatar');if(!status||!button)return;function render(accounts){if(!accounts||!accounts.length){status.textContent='Connect an Instagram account to manage it from Scout.';return;}var account=accounts[0];var label=account.username?'@'+account.username:(account.display_name||'Connected account');status.textContent='Connected as '+label;button.textContent='Reconnect Instagram';avatar.innerHTML=account.profile_picture_url?'<img src="'+account.profile_picture_url+'" alt="" class="h-10 w-10 rounded-full object-cover">':'<span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>';avatar.className='h-10 w-10 shrink-0 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm overflow-hidden';}fetch('/api/meta/instagram/accounts',{credentials:'include'}).then(function(response){if(!response.ok)throw new Error('not signed in');return response.json();}).then(function(payload){render(payload.accounts);}).catch(function(){status.textContent='Sign in to this Scout domain before connecting Instagram.';});if(new URLSearchParams(window.location.search).get('connected')==='instagram'){status.textContent='Instagram connected successfully. Loading account…';window.history.replaceState({},'',window.location.pathname);}})();</script>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <!-- Integration 1 -->
+                <!-- Integration 1: Instagram -->
                 <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-3">
                       <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
                       </span>
                       <div>
-                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">YouTube Data API v3</h4>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Instagram Graph API</h4>
                         <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Synced 4m ago · 14.2k channels</p>
                       </div>
                     </div>
@@ -520,15 +523,15 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                   </div>
                 </article>
 
-                <!-- Integration 2 -->
+                <!-- Integration 2: Facebook -->
                 <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-3">
                       <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">facebook</span>
                       </span>
                       <div>
-                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">HubSpot CRM Sync</h4>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Facebook Pages API</h4>
                         <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Two-way pipeline active</p>
                       </div>
                     </div>
@@ -542,15 +545,15 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                   </div>
                 </article>
 
-                <!-- Integration 3 -->
+                <!-- Integration 3: WhatsApp -->
                 <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-3">
                       <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
                       </span>
                       <div>
-                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">TikTok Creator Feed</h4>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">WhatsApp Business API</h4>
                         <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Synced 12m ago · Audience metrics</p>
                       </div>
                     </div>
@@ -564,15 +567,15 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                   </div>
                 </article>
 
-                <!-- Integration 4 (Alert State) -->
+                <!-- Integration 4: Threads -->
                 <article class="rounded-lg bg-surface dark:bg-dark-elevated p-4 flex flex-col justify-between gap-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="flex items-center gap-3">
                       <span class="h-10 w-10 rounded-full bg-surface-card dark:bg-dark-card text-on-surface dark:text-on-dark flex items-center justify-center shadow-sm">
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">webhook</span>
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">alternate_email</span>
                       </span>
                       <div>
-                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Slack #scout-deals</h4>
+                        <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface dark:text-on-dark">Threads API</h4>
                         <p data-design-text-token="body-sm" class="text-body-sm text-text-muted dark:text-on-dark-muted">Token expires in 3 days</p>
                       </div>
                     </div>
@@ -581,7 +584,7 @@ body.scout-leaving nav[aria-label="Workspace navigation"] { transform: translate
                   <div class="flex items-center justify-between gap-2 pt-1">
                     <code data-design-text-token="mono-sm" class="font-mono text-mono-sm text-text-muted dark:text-on-dark-muted">xoxb_••••44e1</code>
                     <button type="button" class="rounded-full bg-primary dark:bg-dark-card px-3 py-1 font-label text-label-sm text-on-primary hover:bg-dark-elevated transition-colors">
-                      <span data-design-text-token="label-sm">Rotate Token</span>
+                      <span data-design-text-token="label-sm">Connect</span>
                     </button>
                   </div>
                 </article>

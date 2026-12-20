@@ -1,0 +1,1 @@
+(async function(){try{var response=await fetch('/api/meta/instagram/profile',{credentials:'include',cache:'no-store'}),payload=await response.json();window.__scoutTopMediaItems=payload.top_media||[];}catch(error){console.error('Instagram top modal data',error);}})();
